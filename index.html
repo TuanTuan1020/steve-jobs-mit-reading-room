@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="乔布斯在 MIT 斯隆管理学院的演讲与现场问答。提供简体中文全文、中英对照和全文搜索。">
+<title>乔布斯在 MIT｜对话阅读室</title>
+<style>
+:root {
+  --paper: #f7f6f2;
+  --ink: #20251f;
+  --muted: #57665e;
+  --green: #1c5146;
+  --wash: #e8eee8;
+  --line: #d5dbd2;
+  --font: 20px;
+  --bar: 61px;
+  --tools: 64px;
+  --anchor: calc(var(--bar) + var(--tools) + 19px);
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: var(--anchor); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.65 var(--sans); }
+[hidden] { display: none !important; }
+a { color: var(--green); text-underline-offset: .22em; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .48; }
+:focus-visible { outline: 2px solid #8a6526; outline-offset: 4px; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 40; padding: 8px 14px; transform: translateY(-140%); background: var(--paper); }
+.skip:focus { transform: none; }
+
+.topbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: var(--paper); }
+.top-inner { max-width: 1310px; min-height: 60px; margin: auto; padding: 8px 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 16px/1 var(--serif); letter-spacing: .08em; white-space: nowrap; }
+.brand::before { content: ""; width: 9px; height: 9px; background: var(--green); }
+.top-note { color: var(--muted); font-size: 13px; }
+.top-actions { display: flex; align-items: center; gap: 12px; }
+.download, .menu { border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; background: transparent; color: var(--green); font-size: 13px; min-height: 34px; white-space: nowrap; }
+.download:hover, .menu:hover { background: var(--wash); }
+.menu { display: none; }
+.progress { position: absolute; height: 2px; bottom: -1px; width: 100%; }
+.progress span { height: 100%; display: block; background: var(--green); width: 0; }
+
+.layout { max-width: 1250px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 228px minmax(0, 810px); column-gap: clamp(28px, 5vw, 70px); align-items: start; }
+.sidebar { position: sticky; top: calc(var(--bar) + 27px); max-height: calc(100vh - var(--bar) - 46px); padding: 0 8px 14px 0; overflow: auto; scrollbar-width: thin; }
+.side-heading { margin: 1px 0 9px 12px; font-weight: 650; color: var(--green); }
+.side-note { margin: 14px 0 0 12px; color: var(--muted); font-size: 12px; }
+.sidebar nav { display: grid; gap: 1px; }
+.sidebar nav a { padding: 7px 8px 7px 11px; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 5px; align-items: baseline; min-height: 34px; font-size: 13px; text-decoration: none; color: var(--ink); border-left: 2px solid transparent; }
+.sidebar nav a span:first-child { font-family: Georgia, serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sidebar nav a:hover, .sidebar nav a[aria-current="location"] { background: var(--wash); }
+.sidebar nav a[aria-current="location"] { border-left-color: var(--green); color: var(--green); font-weight: 650; }
+
+main { min-width: 0; padding-bottom: 55px; }
+.hero { margin: 0; padding: 45px 0 21px; }
+.hero-meta { margin: 0 0 12px; color: var(--green); font-size: 13px; font-weight: 650; }
+.hero h1 { margin: 0 0 11px; font: 700 clamp(32px, 4.2vw, 51px)/1.27 var(--serif); letter-spacing: -.02em; }
+.hero h1 span { white-space: nowrap; }
+.intro { max-width: 620px; margin: 0; color: var(--muted); line-height: 1.85; }
+.editor-note { margin: 0 0 14px; padding: 10px 15px; border: 1px solid var(--line); background: #f1f2eb; border-radius: 5px; font-size: 13px; color: var(--muted); }
+.editor-note summary { cursor: pointer; font-weight: 650; color: var(--green); }
+.editor-note p { max-width: 70ch; margin: 9px 0 3px; }
+.editor-note p:last-child { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+
+.toolbar { position: sticky; top: var(--bar); z-index: 7; background: var(--paper); border-bottom: 1px solid var(--line); padding: 11px 0; display: grid; grid-template-columns: minmax(5rem, 1fr) max-content max-content; gap: 10px; align-items: center; }
+.toolbar input { appearance: none; width: 100%; min-width: 0; height: 40px; background: #fdfcf9; border: 1px solid #aebbb0; border-radius: 5px; padding: 6px 10px; font-size: 14px; }
+.toolbar input::placeholder { color: var(--muted); }
+.segmented, .font-tools { display: flex; border: 1px solid var(--line); border-radius: 5px; }
+.segmented button, .font-tools button { background: transparent; border: 0; min-height: 38px; padding: 0 11px; font-size: 13px; white-space: nowrap; }
+.segmented button:first-child { border-radius: 4px 0 0 4px; }
+.segmented button:last-child { border-radius: 0 4px 4px 0; }
+.segmented button[aria-pressed="true"] { background: var(--green); color: white; }
+.segmented button[aria-pressed="false"]:hover, .font-tools button:not(:disabled):hover { background: var(--wash); }
+.font-tools button { min-width: 36px; padding: 0 8px; }
+.font-tools button + button { border-left: 1px solid var(--line); }
+.status { display: flex; gap: 7px 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 42px; padding-top: 4px; color: var(--muted); font-size: 12px; }
+.resume { background: transparent; padding: 4px 0; border: 0; color: var(--green); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+
+.chapter { margin-top: 18px; }
+.chapter + .chapter { margin-top: 38px; border-top: 1px solid var(--line); padding-top: 32px; }
+.chapter-heading { margin-bottom: 22px; }
+.chapter-number { display: block; margin-bottom: 5px; color: var(--green); font-size: 12px; font-weight: 650; }
+.chapter h2 { margin: 0; font: 700 clamp(24px, 3vw, 33px)/1.4 var(--serif); }
+.chapter-summary { color: var(--muted); margin: 7px 0 0; font-size: 14px; }
+.turn { padding-left: 2px; margin: 0 0 20px; overflow-wrap: anywhere; }
+.turn[data-speaker="jobs"]:not([hidden]) + .turn[data-speaker="jobs"] .speaker {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+.turn[data-speaker="audience"], .turn[data-speaker="uncertain"] { padding: 12px 17px 13px; background: var(--wash); border-left: 2px solid #718e80; border-radius: 0 5px 5px 0; }
+.turn[data-speaker="uncertain"] { border-left-style: dashed; }
+.speaker { color: var(--green); margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+.zh { margin: 0; font-size: var(--font); line-height: 1.92; white-space: pre-line; }
+.en { margin: 12px 0 3px; padding-left: 13px; border-left: 1px solid #a7b7aa; color: #485750; font: max(15px, calc(var(--font) * .9))/1.72 Georgia, serif; white-space: pre-wrap; }
+body:not(.bilingual) .turn:not(.search-english) .en { display: none; }
+mark { background: #f3dc91; color: var(--ink); border-radius: 2px; }
+.empty { padding: 26px 0; color: var(--muted); }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; font-size: 13px; }
+
+@media (max-width: 1040px) {
+  .layout { grid-template-columns: 196px minmax(0, 1fr); padding: 0 25px; }
+  .top-inner { padding-inline: 25px; }
+}
+@media (max-width: 830px) {
+  .top-inner { min-height: 52px; padding: 7px 18px; }
+  .top-note { display: none; }
+  .menu { display: inline-block; }
+  .layout { display: block; max-width: 720px; padding: 0 19px; }
+  .sidebar { display: none; position: fixed; z-index: 9; top: var(--bar); left: 0; right: 0; max-height: calc(100vh - var(--bar) - 14px); max-height: calc(100dvh - var(--bar) - 14px); background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 6px 16px #20251f22; padding: 12px 18px 15px; }
+  .sidebar.open { display: block; }
+  .sidebar nav a { min-height: 39px; font-size: 14px; }
+  .hero { padding-top: 31px; }
+  .hero-meta { margin-bottom: 9px; }
+}
+@media (max-width: 560px) {
+  .toolbar { grid-template-columns: minmax(0, 1fr) max-content; gap: 8px; padding: 8px 0; }
+  .toolbar input { grid-column: 1 / -1; height: 38px; }
+  .segmented { justify-self: start; }
+  .font-tools { justify-self: end; }
+  .segmented button, .font-tools button { min-height: 33px; }
+  .intro { font-size: 14px; }
+  .chapter + .chapter { margin-top: 28px; padding-top: 25px; }
+  .chapter-heading { margin-bottom: 18px; }
+  .zh { line-height: 1.85; }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 14px; gap: 7px; }
+  .download, .menu { padding-inline: 8px; font-size: 12px; }
+  .top-actions { gap: 6px; }
+}
+@media print {
+  .topbar, .sidebar, .toolbar, .status, .skip, footer { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .hero { padding-top: 0; }
+  .zh { font-size: 12pt; }
+  .en { font-size: 11pt; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#reading">跳到正文</a>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="#top">对话阅读室</a>
+    <span class="top-note">乔布斯在 MIT</span>
+    <div class="top-actions">
+      <button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">目录</button>
+      <button class="download" type="button" data-download>下载中文全文</button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="layout">
+  <aside id="sidebar" class="sidebar">
+    <p class="side-heading">章节目录</p>
+    <nav aria-label="章节目录">
+      <a href="#chapter-1"><span>01</span><span>企业为什么需要定制软件</span></a>
+      <a href="#chapter-2"><span>02</span><span>从两年到九十天</span></a>
+      <a href="#chapter-3"><span>03</span><span>Mac 和 NeXT 怎样找到关键用途</span></a>
+      <a href="#chapter-4"><span>04</span><span>软件给了 NeXT 多少时间</span></a>
+      <a href="#chapter-5"><span>05</span><span>做顾问能学到什么</span></a>
+      <a href="#chapter-6"><span>06</span><span>把 NeXTSTEP 移植到 486</span></a>
+      <a href="#chapter-7"><span>07</span><span>硬件收入怎样支撑直销</span></a>
+      <a href="#chapter-8"><span>08</span><span>谁是 NeXT 的竞争对手</span></a>
+      <a href="#chapter-9"><span>09</span><span>最容易维护的代码，是没写的代码</span></a>
+      <a href="#chapter-10"><span>10</span><span>客户把开发外包怎么办</span></a>
+      <a href="#chapter-11"><span>11</span><span>如果当初没有离开苹果</span></a>
+      <a href="#chapter-12"><span>12</span><span>NeXT 怎样搭建管理团队</span></a>
+      <a href="#chapter-13"><span>13</span><span>技术窗口何时打开</span></a>
+      <a href="#chapter-14"><span>14</span><span>写应用，还是做开发工具</span></a>
+      <a href="#chapter-15"><span>15</span><span>NeXT 为什么进大学</span></a>
+      <a href="#chapter-16"><span>16</span><span>乔布斯在苹果学到的管理课</span></a>
+      <a href="#chapter-17"><span>17</span><span>便携与性能怎么取舍</span></a>
+      <a href="#chapter-18"><span>18</span><span>从 Macintosh 工厂到准时制生产</span></a>
+      <a href="#chapter-19"><span>19</span><span>用软件造工厂</span></a>
+      <a href="#chapter-20"><span>20</span><span>让研发和制造从第一天就合作</span></a>
+      <a href="#chapter-21"><span>21</span><span>没有仓库，原材料从哪来</span></a>
+      <a href="#chapter-22"><span>22</span><span>Mac 的未来与结束语</span></a>
+    </nav>
+    <p class="side-note">22 个章节</p>
+  </aside>
+  <main>
+    <header class="hero">
+      <p class="hero-meta">1992 年春 · MIT 斯隆管理学院</p>
+      <h1>乔布斯谈 NeXT、<span>苹果与管理</span></h1>
+      <p class="intro">离开苹果后，乔布斯为什么还要办一家电脑公司？这场演讲和现场问答，从 NeXT 的软件生意谈到招人、决策，以及如何让工程和制造从第一天起就一起工作。</p>
+    </header>
+    <details class="editor-note">
+      <summary>转录范围与原始录像</summary>
+      <p>全文译自你提供的英文转录，从乔布斯开场讲起，涵盖随后的现场问答。英文保留原稿，发言人按上下文划分。中文参照 MIT 档案核对了部分听写疑点，正文标出了仍有疑问的地方。自动转录有少数漏句，包括末段回答前的提问，可到 MIT 档案补看。</p>
+      <p><a href="https://infinite.mit.edu/video/steve-jobs-next-computer-corp-sloan-distinguished-speaker-series/" target="_blank" rel="noopener noreferrer">MIT 档案与互动转录</a><a href="https://www.youtube.com/watch?v=Gk-9Fd2mEnI" target="_blank" rel="noopener noreferrer">观看原始录像</a><a href="https://www.worldradiohistory.com/Archive-Byte/90s/1992/Byte-1992-04.pdf#page=33" target="_blank" rel="noopener noreferrer">486 版预告价出处（BYTE，1992 年）</a></p>
+    </details>
+    <div class="toolbar" role="region" aria-label="阅读工具">
+      <input id="search" type="search" aria-label="搜索中文或英文" placeholder="搜索中文或英文…" autocomplete="off">
+      <div class="segmented" role="group" aria-label="阅读语言">
+        <button type="button" data-mode="zh" aria-pressed="true">舒适阅读</button>
+        <button type="button" data-mode="both" aria-pressed="false">中英对照</button>
+      </div>
+      <div class="font-tools" role="group" aria-label="字号">
+        <button id="smaller" type="button" aria-label="缩小字号">A−</button>
+        <button id="larger" type="button" aria-label="增大字号">A+</button>
+      </div>
+    </div>
+    <div class="status"><span id="status" role="status">中文全文 · 按原稿顺序阅读</span><button type="button" class="resume" hidden>继续上次阅读</button></div>
+    <p class="empty" hidden>没有找到相关段落。可以试试更短的关键词。</p>
+    <article id="reading" aria-label="演讲及问答全文">
+      <section class="chapter" id="chapter-1" aria-labelledby="heading-1">
+<header class="chapter-heading">
+<span class="chapter-number">第 01 章</span>
+<h2 id="heading-1">企业为什么需要定制软件</h2>
+<p class="chapter-summary">从信息技术投入的两种用途说起，乔布斯解释企业为何需要能跑起具体业务的应用。</p>
+</header>
+<div class="turn" id="turn-1" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">大家好。今天大概有一个小时，我想把大部分时间留给大家，聊聊你们想聊的事，回答一些问题。如果你们愿意，我可以先花十到十五分钟，讲讲我们在 NeXT 做什么，以及为什么这个世界或许还需要一家电脑公司。这个问题你们也会想吗？好。也许讲讲我们犯过的错更有用。在这些事情上，我们可没少留下伤疤。</p>
+<p class="en" lang="en">Hi, I guess we get to spend an hour or so together today and most of the time I wanted to spend just talking about what you want to talk and answering some questions. But I thought if you wanted I&#x27;d take about 10 minutes or 15 minutes up front and tell you what we&#x27;re doing it next and why the world might need another computer company. Is that something you guys think about these things? Okay. I thought I&#x27;d tell you about some of our mistakes maybe that would be more useful. We have a lot of scards issue.</p>
+</div>
+<div class="turn" id="turn-2" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">保罗·斯特拉斯曼写过一本很有意思的书。保罗的工作大概是全世界最有意思的工作之一。他是一个很大的机构——五角大楼——的首席信息官，也就是 CIO。他们对软件的理解很深。不久前我跟他聊过，他说，海湾战争给他们的教训是，谁的软件最好，谁就能赢得战争。所以他们在软件方面下了很多功夫。</p>
+<p class="en" lang="en"> There&#x27;s a really interesting book that was written by a guy named Paul Strassman. And Paul has one of the more interesting jobs on the planet. He&#x27;s this chief information officer, CIO of a very large organization called the Pentagon. And they really understand software there. I had a conversation with him not too long ago and he said the lesson from the Gulf War was that the best software will win the war. And so they&#x27;re trying to do a lot of work in the software area.</p>
+</div>
+<div class="turn" id="turn-3" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">不过，在接这份工作之前，他写过一本书，叫《计算机的商业价值》。书相当厚，不适合当睡前读物，不过耐心读下去，里面有些东西真让人吃惊。他特别问了两个问题。第一个，他调查了一批公司，从做得不太好的到非常成功的。我看这里已经有人在记笔记了。他问这些公司，投入信息技术的钱占营业收入的百分之几。结果非常反直觉。你本来会觉得，特别成功的公司总该比不成功的公司花得多一些或少一些，具体看你信哪套理论。可答案完全一样：它们都把营业收入的约 2% 花在了信息技术上。</p>
+<p class="en" lang="en"> He wrote a book though before he got this job called the business value of computers. It&#x27;s rather thick and it&#x27;s not good bedtime reading but you can plow through it and there&#x27;s some incredible stuff in it. And he asked two questions in particular. One was he surveyed a bunch of companies from not very successful all the way up through really successful. And there&#x27;s somebody taking notes here. And he asked how much they spent on information technology as a percentage of revenues. And he got a very counterintuitive answer. You&#x27;d think that the really successful companies would either spend more or less than the not successful companies depending on your theory. But it was exactly the same. They all spent about 2% of revenues on information technology.</p>
+</div>
+<div class="turn" id="turn-4" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">他觉得奇怪，就问了第二个问题：这些钱怎么花？他发现，那些特别成功的公司……我们先从不太成功的说起。把公司按成功程度和金额排开来看，做得不太好的公司把大部分钱花在提高管理效率上，做得较好的公司则把大部分钱花在提高业务运营效率的应用上。</p>
+<p class="en" lang="en"> And he found this curious and so he asked another question. How do they spend their money? And he found out that the really successful ones, or actually let&#x27;s start with the not so successful ones, as we success increases and dollars increase, he found out that the not so successful ones spent the majority of their money on management productivity. And the more successful ones spent the majority of their money on operational productivity applications.</p>
+</div>
+<div class="turn" id="turn-5" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">这让我读着很不舒服，因为我干这一行的头十年，做的就是提高管理效率，也就是个人电脑。PC 和 Mac 一直没解决业务运营效率的问题，它们解决的是管理效率。为什么？你去家附近的电脑商店，买不到能帮你做股票交易、管理医院，或者把你想自动化的某项业务流程跑起来的应用。如果你是家非常小的企业，倒是能用一些现成的会计软件。可对中型和大型企业，这些软件从来没解决业务运营效率的问题。</p>
+<p class="en" lang="en"> Now this was not very pleasant for me to read because I spent the first 10 years of my life on management productivity. Which was PCs. PCs and Macs never attacked operational productivity. They just attacked management productivity. Why is that? Because you can&#x27;t go down to your local computer store and buy an app that will help you do stock trading. Or will help you run a hospital. Or will help you in whatever operational part of your business you want to automate. Unless you&#x27;re a very, very small business then you could run some accounting packages. But other than that, if you are medium sized or large business, these things never attacked operational productivity.</p>
+</div>
+<div class="turn" id="turn-6" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">把视角拉远一点，人们过去是怎么用信息技术提高业务运营效率的？六十年代，他们买一台大型机，配几台终端，再找一群会 COBOL 的程序员写几个应用。多数应用跑的还是后台业务。少数出得起这笔钱的企业，用起来还算管用。七十年代，还是大型机加终端，做法一样。有些企业换成小型机加终端，试着省点钱。到了八十年代也没什么变化，大型机配终端，小型机配终端，直到差不多两三年前。</p>
+<p class="en" lang="en"> So we zoom out and we say how have people attacked operational productivity with information technology? Well in the 60&#x27;s they bought a mainframe and they got some terminals and a bunch of cobalt programmers and they wrote a few apps. And most of them were kind of back room apps. And it sort of worked for the very few that could afford to do this. In the 70&#x27;s they got a mainframe and some terminals and they did the same thing. And a few of them got a few mini computers and terminals and tried to do it a little cheaper. In the 80&#x27;s nothing changed. Mainframe and terminals, minis and terminals, until maybe about 2 or 3 years ago.</p>
+</div>
+<div class="turn" id="turn-7" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">两三年前，前台业务部门发现，自己太需要业务应用了，没法再只靠管理信息系统部门。他们开始自己动手，有时也和信息系统部门一起，把系统迁到较小的机器上，买些服务器，在上面跑 Sybase 或 Oracle 之类的行业标准数据库，再搭个小局域网，买几台 Sun 工作站，花两年左右写出关键业务应用。华尔街的交易软件就是最典型的例子。这个办法还算管用。</p>
+<p class="en" lang="en"> What happened 2 or 3 years ago was that the front office started to realize that they needed operational apps so bad that they couldn&#x27;t depend on the MIS folks anymore. They started taking life into their own hands and sometimes working with the MIS folks to start downsizing and getting some servers and running some industry standard databases like Sybase or Oracle in the servers. And making a little local area network and getting maybe some Sun workstations and spending about 2 years writing some mission critical operational applications like trading apps for Wall Street. Perfect example. And it kind of worked.</p>
+</div>
+<div class="turn" id="turn-8" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">他们非做不可，是因为越来越多的人发现，推出新产品就得有定制的业务应用。比如在金融服务业，你想推出一款新产品，说到底就需要三样东西：一个点子、一支销售队伍，还有一套能读写数据库、让点子落地的定制应用。它可能是拿来做抵押贷款互换，也可能用来做别的。没有这套应用，你就没有产品。所以企业一线业务部门的需求一直在积累，他们要做的这类应用越来越多。</p>
+<p class="en" lang="en"> And the reason that they needed to do this was because more and more they were discovering that things like new products required a custom operational application. An example, if you&#x27;re in financial services and you come up with a new product, it&#x27;s only 3 things. It&#x27;s an idea, it&#x27;s a sales force and it&#x27;s a custom app to bang on databases to make the product real. To do the mortgage swaps or whatever it is you want to do. Without the app you don&#x27;t have a product. And so there&#x27;s been an increasing build up of demand from the front parts of corporations to create more and more and more of these operational applications.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-2" aria-labelledby="heading-2">
+<header class="chapter-heading">
+<span class="chapter-number">第 02 章</span>
+<h2 id="heading-2">从两年到九十天</h2>
+<p class="chapter-summary">NeXTSTEP 把定制应用的开发周期缩短到几个月，乔布斯用华尔街的新产品说明这意味着什么。</p>
+</header>
+<div class="turn" id="turn-9" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我想以后大家会看得很清楚，这是桌面计算的下一场大变化。我们会做出这些应用，提高业务运营效率，并重新设计工作流程，把其中许多环节交给定制应用自动完成。现在多数人听起来会觉得有些奇怪，就像 1985 年大家刚听说桌面出版的时候。那时没人知道它是什么，都觉得那只是某个小行业里稀奇古怪的东西。我猜它能用到许多行业。我们眼下先做那些已经知道自己需要这类应用的行业，进展非常顺利。</p>
+<p class="en" lang="en"> And I think it&#x27;s going to get to the point where this becomes fairly clear that this is the next big revolution in desktop computing. Is to create these, to attack the operational productivity and as we start to re-engineer the way we do things to automate a lot of this in custom applications. Sounds a little strange now to most people. Sounds like desktop publishing did in 1985. Nobody knew what it was. Everybody thought it was kind of a strange vertical thing over there. But my guess is it&#x27;s pretty horizontal. And we&#x27;re attacking vertical markets now that know they want this and it&#x27;s going extremely well.</p>
+</div>
+<div class="turn" id="turn-10" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">在这件事上，Sun 是唯一真正取得过一些成功的公司，但我们正在把他们挤出局。我们做出了一套叫 NeXTSTEP 的软件，用它写应用，速度可以比大家以往见过的快五到十倍。写出来以后能部署，普通人也能用，因为这台电脑操作起来很容易。定制应用还可以和一批现成的办公软件无缝配合。</p>
+<p class="en" lang="en"> Sun is the only company that&#x27;s really had any success at this and we&#x27;re not going to matter the box. Because we came up with the software called Next Step which lets you build apps 5 to 10 times faster than anything anyone&#x27;s ever seen. And after you build them, they&#x27;re deployable and usable by mere mortals because it&#x27;s really easy to use this computer. And you can inter-operate your custom apps seamlessly with a bunch of off the shelf productivity apps.</p>
+</div>
+<div class="turn" id="turn-11" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们去找那些已经用 Sun 的机器、写一套应用要花两年的公司，也找还在考虑买 Sun 的公司。他们用 NeXT，大约九十天就能写出来。假设你在华尔街，九十天就能推出一款新产品，而对手得花两年，那对手每推出一款，你就能推出八款。你就能看出这里面有多大的竞争优势。</p>
+<p class="en" lang="en"> So we go to these companies that use Suns and take two years to write their apps or thinking about using Suns. And they can write their apps in about 90 days on the next. Now if you&#x27;re on Wall Street and you can create a new product in 90 days versus your competitor in two years, that&#x27;s eight new products you can field for their every one. And you can start to see the competitive advantage that can be created this way.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-3" aria-labelledby="heading-3">
+<header class="chapter-heading">
+<span class="chapter-number">第 03 章</span>
+<h2 id="heading-3">Mac 和 NeXT 怎样找到关键用途</h2>
+<p class="chapter-summary">从 Mac 的桌面出版讲到 NeXT 的企业客户，乔布斯回顾两家公司发现产品用途的过程。</p>
+</header>
+<div class="turn" id="turn-12" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">刚创办 NeXT 时，我们根本不知道自己擅长做这个。很多时候，一款产品刚推出，你并不知道自己的竞争优势是什么。我举个过去的例子。你们中间有多少人用 Mac？好。有多少人见过 NeXT？多少人用过 NeXT？哦，没那么糟。这个比例我们还想再提高一点，起码方向是对的。</p>
+<p class="en" lang="en"> Now we had no idea that we were any good at this when we started Next. A lot of times you don&#x27;t know what your competitive advantage is when you launch a new product. Let me give you a historical example. How many of you guys use Macs? Good. How many of you have seen a Next? How many of you use a Next? No, that&#x27;s not so bad. We&#x27;d like to change that ratio. We&#x27;re on the right track anyway.</p>
+</div>
+<div class="turn" id="turn-13" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">做 Macintosh 的时候，我们从来没预料到桌面出版的出现。说来有些好笑，因为后来这恰好成了 Mac 最让人非买不可的优势。做这件事时，它比别的产品好四五倍，而不是一点五倍或两倍。我们真没料到。我们想到了位图显示器和激光打印机，却没想到 PageMaker，也没想到整个出版行业的这些工作会搬到桌面上。也许我们当时还不够聪明。</p>
+<p class="en" lang="en"> When we did the Macintosh, we never anticipated desktop publishing when we created the Mac. Sounds funny because that turned out to be the Mac&#x27;s compelling advantage. The thing that it did not one and a half or two times better than everything else, but four or five times better than anything else where you had to have one. We never anticipated it. We anticipated bitmap displays and laser printers, but we never thought about PageMaker or that whole industry really coming down to the desktop. Maybe we weren&#x27;t smart enough.</p>
+</div>
+<div class="turn" id="turn-14" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">好在九到十二个月以后，我们够敏锐，看见这件事已经开始发生。于是我们调整了整个市场和商业策略，把重心挪到桌面出版上。桌面出版像一匹特洛伊木马，最终让 Mac 进入了美国企业。到了企业里，它才有机会让用户看到，还能用它做多少别的好事。</p>
+<p class="en" lang="en"> But we were smart enough to see it start to happen nine to twelve months later. We changed our entire marketing and business strategy to focus on desktop publishing, and it became the Trojan horse that eventually got the Mac into corporate America, where it could show its owners all the other wonderful things you could do.</p>
+</div>
+<div class="turn" id="turn-15" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">做 NeXTSTEP 也是一样。我们做的是一套有开创性的面向对象软件。我们是从个人电脑行业出来的，那时盒装软件是主流，所以我们瞄准的客户是 Lotus、Adobe、WordPerfect 和所有做盒装应用的开发商。目标很简单，让他们写这些应用的速度快五到十倍。也确实做到了。现在我们有很多盒装应用，几乎每个类别里都有一流产品。</p>
+<p class="en" lang="en"> Likewise, when we created Next Step, this revolutionary object-oriented software that we have, our target customer coming from the PC world where shrinkwrap apps were king was Lotus and Adobe and WordPerfect and all the shrinkwrap apps developers. And the purpose was to let them create their apps five to ten times faster, these shrinkwrap apps. And it worked. We have a ton of shrinkwrap apps now. Best of breed in almost every category.</p>
+</div>
+<div class="turn" id="turn-16" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">可直到 1991 年初，也就是去年年初、一年多以前，才有几家很大的公司来告诉我们：“你们根本不知道自己手里有什么。能让 Lotus 的开发速度快五到十倍的那套软件，也能让我们开发内部关键应用的速度快五到十倍。这是我们一直面对的最大难题。对每一家大企业、几乎每一家中型企业来说，这都是个大麻烦。你们这些笨蛋，手里就有解决办法，自己还不知道。”</p>
+<p class="en" lang="en"> But it wasn&#x27;t until early in 91, early last year, a little over a year ago, that some really big companies came to us and said, you don&#x27;t understand what you&#x27;ve got. The same software that allows Lotus to create their apps five to ten times faster is letting us build our in-house mission critical apps five to ten times faster. And this is the biggest problem we&#x27;ve had. This is a huge problem for every big company and almost all medium-sized companies, and you have the solution in your hands and you dummies don&#x27;t even know it.</p>
+</div>
+<div class="turn" id="turn-17" data-speaker="jobs" data-paragraph="1">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">人家说了大约三个月，我们才终于听进去。去年夏天，我们把整个销售和市场策略都转过来，围绕这件事做。接着业务就像火箭一样蹿上去了。去年大约做到原来的四倍，今年大概还能翻一番。我们的客户名单现在实力很强，还在飞快地扩大。我们刚在华盛顿和纽约待了几天。现在能坐下来谈的客户，一年前做梦都不敢想。我们做的就是这些。我们的死对头 Sun 想干掉我们，这是件好事。他们应该越早动手越好，越早做，代价越小。不过，他们做不到了……</p>
+<p class="en" lang="en"> And it took them about three months before we finally heard it. And in last summer, we changed our whole sales and marketing strategy around to focus on that. It&#x27;s taken off like a rocket. And we grew about 4X last year and probably grow about 2X this year. And our customer list is now very, very strong and growing like crazy. We just got back from spending a few days in D.C. and in New York. And we&#x27;re talking to customers we only dreamed of talking to a year ago. So that&#x27;s what we do. And our arch enemy&#x27;s son, they want to kill us, which is good. They should try to do that as soon as possible because the sooner they do it the cheaper it will be for them. But they won&#x27;t... </p>
+</div>
+</section>
+<section class="chapter" id="chapter-4" aria-labelledby="heading-4">
+<header class="chapter-heading">
+<span class="chapter-number">第 04 章</span>
+<h2 id="heading-4">软件给了 NeXT 多少时间</h2>
+<p class="chapter-summary">硬件更新很快，软件却较难追赶。乔布斯估算 NeXT 还有多长时间扩大规模。</p>
+</header>
+<div class="turn" id="turn-18" data-speaker="jobs" data-paragraph="2">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我的感觉是，能做到那件事的时机已经过去了。最有意思的是，硬件实际上……硬件每十八个月就换一轮。想单靠硬件获得持久的竞争优势，几乎不可能。运气好的话，你能做出比对手好一点五倍或两倍的东西，这未必够得上真正的竞争优势，而且只维持六个月。软件似乎要久得多才追得上。我看着微软花了八九年追 Mac，他们到底追上了没有，还可以争论。总之，那需要很久。</p>
+<p class="en" lang="en">I think it&#x27;s gone past the point where it&#x27;s possible. And the greatest thing is hardware is really... Hardware churns every 18 months. It&#x27;s pretty impossible to get a sustainable competitive advantage from hardware. If you&#x27;re lucky you can make something one and a half or two times as good as your competitor, which probably isn&#x27;t enough to be quite a competitive advantage. And it only lasts for six months. But software seems to take a lot longer for people to catch up with. I watched Microsoft take eight or nine years to catch up with the Mac and it&#x27;s arguable whether they&#x27;ve even caught up. It takes a long time.</p>
+</div>
+<div class="turn" id="turn-19" data-speaker="jobs" data-paragraph="2">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们估计，最快也要四到五年，才会碰到一个真正能跟我们竞争的对手。这段时间里，我们要把自己做成一家规模在十亿到二十亿美元的公司，才有本钱在规模上和他们较量。现在我们的规模没法跟他们比。销售人数比不上 Sun，广告预算也比不上，所以只能靠更好的产品。假设……我希望我们的产品始终更好，我也觉得能做到。不过到了规模上，我也希望至少能和他们过过招。</p>
+<p class="en" lang="en"> We think that the soonest we&#x27;re going to have a true competitor is probably four to five years. So we&#x27;ve got that amount of time to grow ourselves a one to two billion dollar company so that we can compete with them on scale. See today we can&#x27;t compete with them on scale. We never have as many sales people as they do, as son does. We don&#x27;t have the ad budgets that they do. So we&#x27;ve got to have a better product. Assuming... I hope we always have a better product and I think we can, but I&#x27;d also like to be able to at least give them a run for their money on scale.</p>
+</div>
+<div class="turn" id="turn-20" data-speaker="jobs" data-paragraph="2">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">所以未来三到四年，我们得跑得很快。等他们的产品勉强接近能与我们竞争的时候，我们就已经大到可以和他们较量了。这就是我们现在把时间花在上面的事。我们花很多时间跟客户打交道，也花很多时间把 NeXTSTEP 做得更好，诸如此类。这就是我们做这些事的战略出发点。</p>
+<p class="en" lang="en"> So we&#x27;ve got the next three to four years to run really fast so that by the time they even get close to having a competitive product, we&#x27;re at a large enough scale to where we can start to compete with them. And that&#x27;s what we&#x27;re doing with our lives right now. Spending a lot of time with customers, spending a lot of time making next step better, and that kind of thing. So that&#x27;s the strategic basis of what we do.</p>
+</div>
+<div class="turn" id="turn-21" data-speaker="jobs" data-paragraph="2">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">这对你们来说说得通吗？以前接触过定制的业务应用这个概念吗？你们多数人来这里之前都在公司工作过，对吧？都经历过。那么，你们原来的公司也有这个问题吗？大家急着要写出定制的业务应用，可真正能交出来解渴的没多少？</p>
+<p class="en" lang="en"> Does that make any sense to you? Have you run across the concept of sort of operational custom applications at all? I mean, you guys, most of you have come from companies where you&#x27;ve had work experience, right? And you&#x27;ve all done that. So do you have this problem in the companies you&#x27;ve come from? Have a lot of pressure to write these operational custom applications and hardly anything coming out of the spigot to satisfy this thirst?</p>
+</div>
+</section>
+<section class="chapter" id="chapter-5" aria-labelledby="heading-5">
+<header class="chapter-heading">
+<span class="chapter-number">第 05 章</span>
+<h2 id="heading-5">做顾问能学到什么</h2>
+<p class="chapter-summary">一位听众挑战乔布斯对咨询业的调侃，乔布斯谈到为什么得亲手实施，也得承担结果。</p>
+</header>
+<div class="turn" id="turn-22" data-speaker="jobs" data-paragraph="2">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">好。你们当中有多少人来自华尔街？好，好。有多少来自制造业？哦，太好了。其余人来自哪里？有多少人做咨询？哦，那可不太好。脑子这么宝贵，别浪费了，应该去做点事。</p>
+<p class="en" lang="en"> Yeah. How many of you are from Wall Street? Good. Good. How many of you are from manufacturing companies? Oh, excellent. Where are the rest of you from? Oh, how many from consulting? Oh, that&#x27;s bad. My mind is too important to waste. You should do something.</p>
+</div>
+<div class="turn" id="turn-23" data-speaker="audience" data-paragraph="2">
+<p class="speaker">现场听众</p>
+<p class="zh">为什么这不太好？如果顾问能进一家企业，用你们的系统在短得惊人的时间里开发出应用，再把一个能跑的项目给他们看，难道不好吗？</p>
+<p class="en" lang="en"> Why is that bad if a consultant can come into a company and use your system and basically build their applications and ridiculously short amount of time and show them a working project?</p>
+</div>
+<div class="turn" id="turn-24" data-speaker="jobs" data-paragraph="2">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我见过真正有用的顾问，只有帮我们卖电脑的那些人。说正经的，我不认为咨询这行本身有什么坏处。我觉得，得有一件事由你负责一段相当长的时间，比如好几年。你有机会对自己提的建议负责，亲眼看着建议怎么一步一步付诸行动，为犯过的错留下点伤疤，跌倒了还能爬起来，拍拍土继续走。少了这些经历，你能学到的只有原本能学到的一小部分。</p>
+<p class="en" lang="en"> The only consultants I&#x27;ve seen that I think are truly useful are the ones that help us sell our computers. But other than that, seriously, I don&#x27;t think there&#x27;s any inherently evil in consulting. I think that... I think that without owning something over an extended period of time, like a few years, where one has a chance to take responsibility for one&#x27;s recommendations, where one has to see one&#x27;s recommendations through all action stages and accumulate scar tissue for the mistakes and pick oneself up off the ground and dust oneself off, one learns a fraction of what one can.</p>
+</div>
+<div class="turn" id="turn-25" data-speaker="jobs" data-paragraph="2">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">进来给人提些建议，却不负责实施、不承担结果，我觉得这样能创造的价值很有限，学习和进步的机会也只有一小部分。你确实能横着看过很多公司，但每一家看到的都很浅。就像看一张……我是素食者，就不用牛排打比方了。就像看一张香蕉的照片。照片拍得再准，也是平面的。没有亲手做过的经验，你就一直看不到立体的样子。</p>
+<p class="en" lang="en"> Coming in and making recommendations and not owning the results, not owning the implementation, I think is a fraction of the value and a fraction of the opportunity to learn and get better. And so, you do get a broad cut at companies, but it&#x27;s very thin. It&#x27;s like a picture of a... I&#x27;m a vegetarian so I won&#x27;t use steak, but it&#x27;s like a picture of a banana. You might get a very accurate picture, but it&#x27;s only two-dimensional. And without the experience of actually doing it, you never get three-dimensional.</p>
+</div>
+<div class="turn" id="turn-26" data-speaker="jobs" data-paragraph="2">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">你可以在墙上挂很多照片，给朋友看：“你瞧，我做过香蕉，做过桃子，还做过葡萄。”可你从来没真正尝过它们的味道。我觉得……我就是这么看的。［掌声］</p>
+<p class="en" lang="en"> So you might have a lot of pictures on your walls. You can show it off to your friends. You can say, look, I&#x27;ve worked in bananas, I&#x27;ve worked in peaches, I&#x27;ve worked in grapes, but you never really taste it. And I think that... That&#x27;s what I think. APPLAUSE </p>
+</div>
+</section>
+<section class="chapter" id="chapter-6" aria-labelledby="heading-6">
+<header class="chapter-heading">
+<span class="chapter-number">第 06 章</span>
+<h2 id="heading-6">把 NeXTSTEP 移植到 486</h2>
+<p class="chapter-summary">面对把 NeXTSTEP 装到其他机器上的需求，乔布斯说明为何要开放平台，又保留硬件业务。</p>
+</header>
+<div class="turn" id="turn-27" data-speaker="uncertain" data-paragraph="3">
+<p class="speaker">发言人待核</p>
+<p class="zh">你还是一项可变支出。日子一紧，你就会发现自己……［笑声］发现自己真的会“变动”，对吧？对。</p>
+<p class="en" lang="en">You&#x27;re also a variable expense, and in hard times, you find yourself... LAUGHTER You find yourself variable, right? Yes.</p>
+</div>
+<div class="turn" id="turn-28" data-speaker="audience" data-paragraph="3">
+<p class="speaker">现场听众</p>
+<p class="zh">既然决定公司成败的是软件，而软件总得跑在一种平台上，为什么不把它放到 Sun 的平台上呢？</p>
+<p class="en" lang="en"> If it&#x27;s the software that&#x27;s going to make a break your company, if you&#x27;re putting it on a platform, why don&#x27;t you put it on the platform?</p>
+</div>
+<div class="turn" id="turn-29" data-speaker="jobs" data-paragraph="3">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">对，问得很好。我把问题再放宽一点：我们为什么不干脆变成一家软件公司？对吧？这是个好问题，里面有些微妙之处。我会试着讲几件事，思路可能有些跳。去年很多客户来问，希望能在其他平台上用 NeXTSTEP，主要是英特尔平台，比如 486。于是我们决定照做。NeXTSTEP 已经移植到 486 上，正在收尾，计划在九月或十月开始交货。</p>
+<p class="en" lang="en"> Right, very good question. I&#x27;m going to generalize your question. Why don&#x27;t we just become a software company? Right? It&#x27;s a very good question. It&#x27;s a subtle question. I&#x27;m going to try to go through some several things, and I&#x27;m sorry if I jump around. We got a lot of requests from customers last year that they would love to see Next Step on other platforms and primarily Intel-based platforms, like the 486. So we decided to do just that, and we have ported Next Step to the 486, and we&#x27;re finishing it now, and it&#x27;ll ship in the September, October timeframe.</p>
+</div>
+<div class="turn" id="turn-30" data-speaker="jobs" data-paragraph="3">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">它跟我们自己电脑上跑的是同一套东西。应用程序一样，用户界面一样，培训和开发环境也一样。软件会按每套 995 美元出售［按同期报道校订预告价］，还会以低得多的价格授权给一批你们一听名字就认识的设备厂商。</p>
+<p class="en" lang="en"> And it&#x27;s exactly the same stuff we run on our own computer. And same apps, same user interface, same training, same development environment. And we&#x27;re going to sell it for $9.95, and we&#x27;re OEM-ing it to a bunch of companies whose names you&#x27;ll recognize quite easily, and OEM-ing it to them at a much cheaper price.</p>
+</div>
+<div class="turn" id="turn-31" data-speaker="jobs" data-paragraph="3">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">各方都主动出来帮忙。Novell 在帮，开发商也都在帮。英特尔给了我们很大帮助，他们很希望我们成功。为什么？对，他们想确保市场上还有别的选择，也都很怕微软。在他们看来，未来几年，在系统软件上有可能挑战微软的，目前只有 NeXTSTEP。我们得到了很多帮助，老实说，我们确实需要这些帮助，这很好。</p>
+<p class="en" lang="en"> And everybody&#x27;s coming out of the woodwork to help us. We&#x27;re getting help from Novell, we&#x27;re getting help from all the developers. Intel&#x27;s really helping us, and they really want us to succeed. Why is that? Right. They all want to make sure that there&#x27;s a choice out there, and they&#x27;re all really scared about Microsoft. And they see Next Step as the only thing on the horizon that can challenge Microsoft in system software for the next several years. So we&#x27;re enjoying a lot of help, and, you know, boy, we need it, so that&#x27;s good.</p>
+</div>
+<div class="turn" id="turn-32" data-speaker="jobs" data-paragraph="3">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">还有很多公司希望我们把 NeXTSTEP 移植到其他平台，我们现在在跟其中一些谈。比如 Sun，我们收到很多 Sun 用户的请求。不少人说：“我们以后可能不想买它的机器了，可已经买了五百台，总不能全扔到海湾里吧？能把你们的软件装上去吗？”因为 Sun 的软件正在落后。</p>
+<p class="en" lang="en"> Now, we&#x27;ve also had a lot of requests from companies to port Next Step to other platforms, and we&#x27;re talking to some of those companies right now. Now, Sun, we got a lot of requests from Sun customers to port Next Step to Sun, so a lot of them are saying, look, we may not want to buy them anymore, but we already bought 500 and we don&#x27;t want to throw them in the bay. So can we put your software on them? Because Sun&#x27;s falling behind in software.</p>
+</div>
+<div class="turn" id="turn-33" data-speaker="jobs" data-paragraph="3">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">Sun 说，他们宁愿拿针扎自己的眼睛，也不愿帮我们做这件事。这是他们的原话。嗯……所以我们正在评估，对 Sun 来说，移植和不移植，哪个更糟。我们的决定在很大程度上取决于客户，所以到头来，我们大概会做客户要求我们做的事，因为我们希望他们满意。</p>
+<p class="en" lang="en"> Now, Sun says they&#x27;d rather stick needles in their eyes than help us do this. That&#x27;s a quote. And, um... So we&#x27;re evaluating right now which will be worse for Sun if we port it or if we don&#x27;t port it. And since we&#x27;re fairly... Since we&#x27;re fairly customer-driven, we&#x27;ll probably end up doing what the customers ask us to do, because we want to make them happy.</p>
+</div>
+<div class="turn" id="turn-34" data-speaker="jobs" data-paragraph="3">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">这就引出了那个问题：我们是不是应该只做软件？我们的答案是，还应该继续做硬件，两边都做。决定把 NeXTSTEP 移植到自家以外的平台时，我们就已经接受了：以后运行 NeXTSTEP 的硬件，不可能百分之百都由我们卖出。不过，我们认为市场会扩大，我们卖出去的硬件绝对数量也会增加。</p>
+<p class="en" lang="en"> Now, this leads one into the question... Well, this leads one into the question, should we just be a software company? And we think the answer is no. We think we should be a software company and a hardware company. In making the decision to put Next Step on more than our own platforms, we clearly decided that we will sell less than 100% of the Next Step hardware. However, we think that the marketplace will grow and we will sell more absolute hardware.</p>
+</div>
+<div class="turn" id="turn-35" data-speaker="jobs" data-paragraph="3">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">还有，硬件部门的任务是做出最好的 NeXTSTEP 硬件。它未必是最便宜的，也未必在每一方面都领先，不过综合起来，我们觉得自己能把它做得最好。如果有一天，我们只卖出 NeXTSTEP 硬件总销量的 20% 或 25%，那是我求之不得的。即便如此，这仍然会是一门规模超过十亿美元的硬件生意。一会儿我再说一个和硬件有关的理由。</p>
+<p class="en" lang="en"> And secondly, the charter of our hardware division is to make the best Next Step hardware. Might not be the cheapest, might not be this, might not be that, but we think all in all we can make the best stuff. And I would love it nothing better than if someday we only sold 20% or 25% of the Next Step hardware. But I still think that&#x27;s a billion-dollar-plus hardware business. And I&#x27;ll get into one other hardware-related reason in a minute. </p>
+</div>
+<div class="turn" id="turn-36" data-speaker="jobs" data-paragraph="4">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">有些事我在这里不能讲，不过……</p>
+<p class="en" lang="en">There&#x27;s some things I can&#x27;t talk about here, but it&#x27;s... </p>
+</div>
+</section>
+<section class="chapter" id="chapter-7" aria-labelledby="heading-7">
+<header class="chapter-heading">
+<span class="chapter-number">第 07 章</span>
+<h2 id="heading-7">硬件收入怎样支撑直销</h2>
+<p class="chapter-summary">乔布斯解释客户为何需要现场演示，以及硬件销售怎样支撑 NeXT 推广软件。</p>
+</header>
+<div class="turn" id="turn-37" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">还有一点，看看我们现在是怎么卖电脑的。我们在美国有大约 130 名专业销售人员在一线销售 NeXT 电脑。他们 90% 的时间在卖 NeXTSTEP 软件，只有 10% 的时间在卖硬件。换句话说，只要让客户认可 NeXTSTEP，硬件自然就能卖出去，因为现在只有我们的硬件能运行它。所以他们现在真正在卖的是 NeXTSTEP。</p>
+<p class="en" lang="en">In addition to that, if you look at how we sell our computers right now, we have a sales force in the U.S. of about 130 professionals in the field outselling Next Computers. They spend 90% of their time selling Next Step software and then 10% of their time selling the hardware. In other words, if they can get the customer to buy into Next Step, then they&#x27;re going to sell the hardware, because right now we have the only hardware it runs on. So they are out there selling Next Step right now. </p>
+</div>
+<div class="turn" id="turn-38" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">要把一件有创新性的产品推向市场，就得这么做。过去几年，电脑行业现有的分销渠道已经失去了创造需求的能力。客户有需求，他们能供货，却没法让客户产生需求。一款新产品上市，你走进电脑店，要是能碰见一个会演示的人，就算走运了。产品越新、变化越大，越超出小修小补的范围，你就越难办，因为现有渠道只管满足已有需求。事实上，情况糟到这个渠道都快被淘汰了，因为用电话下单、联邦快递送货，可以更高效地满足这类需求。所以我们看到分销渠道在收缩，我想最后可能就只剩下电话销售。</p>
+<p class="en" lang="en">And this is what is required to launch a new innovative product. The current distribution channels for the computer industry over the last several years have lost their ability to create demand. They can fulfill demand, but they can&#x27;t create it. If a new product comes out, you&#x27;re lucky if you can find somebody at the computer store that even knows how to demo it. So the more innovative the product is, the more revolutionary it is, and not just an incremental improvement, the more you&#x27;re stuck because the existing channel is only fulfilling demand. Matter of fact, it&#x27;s getting so bad that it&#x27;s getting wiped out because there are more efficient channels to fulfill demand, like the telephone and Federal Express. So we&#x27;re seeing that the channel become condensed on its way to, I think, just telebusiness. </p>
+</div>
+<div class="turn" id="turn-39" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">那么怎么把创新带到市场上呢？就我们目前所知，唯一的办法是派直销人员到客户面前，在客户自己的实际工作场景里演示产品，一起讨论我们能怎样解决他们的问题。一家只做软件的公司根本养不起这样的直销团队。每套软件平均只卖 500 美元，怎么也养不起 130 名一线销售人员。平均售价到了 5,000 美元，就能做到了。</p>
+<p class="en" lang="en">So how does one bring innovation to the marketplace? We believe the only way we know how to do it right now is with the direct sales force out there in front of customers showing them the products in the environment of their own problems and discussing how those problems can be mated with these solutions. A software-only company could never afford to field a direct sales force. With average selling prices of $500 a software package, you could never afford 130 professionals in the field. With an average selling price of $5,000, you can. </p>
+</div>
+<div class="turn" id="turn-40" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">所以我认为，我们今后很难再看到有新的系统软件公司取得成功。平均售价这么低，你出不起向市场解释一款革命性产品的费用。产品如果没有革命性的变化，这家公司恐怕也做不起来。因此我们的策略是，要让软件业务做成，就得同时做硬件。我们相信两边都能做好。我知道这个回答有点长，不过这个问题也确实复杂。请讲。</p>
+<p class="en" lang="en">And that&#x27;s why I don&#x27;t think we&#x27;re going to see any more system software companies succeed. I don&#x27;t think it&#x27;s possible to fund the effort to educate the market about a revolutionary product with ASPs that low. And if it&#x27;s not a revolutionary product, I don&#x27;t think the company can succeed. So our strategy has been that we&#x27;ve got to be a hardware company in order to make our software business succeed. And we think we can do really well at both of them. I know that&#x27;s a long answer, but it&#x27;s a complex problem too. Yes. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-8" aria-labelledby="heading-8">
+<header class="chapter-heading">
+<span class="chapter-number">第 08 章</span>
+<h2 id="heading-8">谁是 NeXT 的竞争对手</h2>
+<p class="chapter-summary">乔布斯谈 Sun 的 Solaris、微软的 Windows NT 和 Taligent，判断它们会怎样影响 NeXT 的企业应用业务。</p>
+</header>
+<div class="turn" id="turn-41" data-speaker="audience" data-paragraph="5">
+<p class="speaker">现场听众</p>
+<p class="zh">〔提问转录含混〕你刚才提到，软件公司如果拿不出革命性的产品，就很难成功。苹果这边也面临挑战。从你们的广告上，可以很直接地看出你们对此的态度。我想请你谈谈现在遇到的竞争压力……</p>
+<p class="en" lang="en">You mentioned about the software company without having a revolutionary product. I mean, Apple has a challenge. It&#x27;s totally up and running. And your ads are pretty straightforward on how you feel about it. I wanted to give you a list. You&#x27;re feeling the challenge and also collided. </p>
+</div>
+<div class="turn" id="turn-42" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">当然。如果问我们竞争对手是谁，我们会列出三个。第一是 Sun 的 Solaris 软件，第二是微软，第三是 Taligent。我们按这个顺序说。Sun 曾靠市场上最好的 Unix 给自己的产品带来了软件优势。市场早已往前走了很远，可惜 Sun 没有跟上，因此他们的软件越来越落后。虽然我们很重视 Sun，但我认为 Solaris 构不成多大竞争。它没有我们说的那套对象能力，基本还是今天手上的那套东西。</p>
+<p class="en" lang="en">Sure. If you ask us who our competitors are, we&#x27;ll say really three things. One is Sun&#x27;s Solaris software. The other is Microsoft. And the third is Tallogen. Let&#x27;s take them in that order. Sun, for a while, had a software value added because they had the best unix in the marketplace. But the markets move way beyond that, and unfortunately Sun hasn&#x27;t. So their software is falling further and further behind. And while we take them very seriously, we don&#x27;t think Solaris is going to be much of a competition. It doesn&#x27;t have an object in it, and it&#x27;s pretty much what they have today. </p>
+</div>
+<div class="turn" id="turn-43" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">微软正在做 NT，算是第二次试着做一个类 Unix 的系统。这很好，我觉得会比上一次的 OS/2 强。不过归根结底，它仍然只是个操作系统。可以这么理解，它给 Windows 换了一套更好的底层管道。可惜摆在你面前的依旧是那个 Windows，连同有史以来最糟糕的开发环境。所以我不认为它会给我们正在做的事带来挑战。我们针对的是攸关企业运营的定制应用，而它的开发环境糟透了，也不支持面向对象开发。底层再好，我觉得做我们这类应用的人也大多不会买账。</p>
+<p class="en" lang="en">Microsoft is doing NT, which is their sort of second attempt that a unix want to be. And that&#x27;s great, and I think it&#x27;ll be better than the last one, which was OS2. But fundamentally, it&#x27;s just an operating system. It&#x27;s better plumbing for Windows. It&#x27;s a good way of thinking of it. Unfortunately, you&#x27;re still stuck with Windows in all of its glory, including the worst development environment that&#x27;s ever been invented. And so we don&#x27;t think that this is really going to present a challenge to what we&#x27;re going after, which are these mission-critical custom apps, because the development environment is horrendous. It&#x27;s not object-oriented, and even with the better plumbing, we think it will be widely rejected for what we do. </p>
+</div>
+<div class="turn" id="turn-44" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">至于 Taligent，它可能是我们遇到的第一个真正的竞争对手。如果他们能照计划推进，大概会在 1995 年前后推出产品。我觉得，如果他们照计划下足功夫，到了 90 年代中期，大体上会拥有我们今天已有的东西。我不是在开玩笑。我们仍然得拼命往前跑，因为他们能调动很多资源。至于他们到底能不能把产品做出来，还有很多疑问。我认为离他们真正有东西能“跑起来”还有几年，但我们很重视他们。</p>
+<p class="en" lang="en">In terms of Taligent, Taligent represents the first true competitor that we could have. They&#x27;re going to ship a product around 1995 if they execute to their plans. And I think if they do execute to their plans and work really hard, by about the mid-90s, they&#x27;ll have roughly what we have today. And that&#x27;s not meant as a joke. It still means we have to run very hard, because they will have a lot of resources at their disposal. I think there&#x27;s a lot of questions as to whether they will ever ship a product. I think they&#x27;re a few years away from having something running, unquote. But we take them very seriously. </p>
+</div>
+<div class="turn" id="turn-45" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">其实他们帮了我们很大的忙，因为他们公开认可了面向对象编程。眼下这东西只有我们手里有，接下来三四年大概也会如此。所以如果我们到时还竞争不过 Taligent，多半是自己犯了错。没有比这更好的局面了。IBM 和苹果等于在说，这帮人走对了路，五年后再来，我们也会有。太好了。现在就看我们怎么做了。好，后面的那位请说。</p>
+<p class="en" lang="en">Now, they&#x27;ve helped us enormously, because they&#x27;ve blessed object-oriented programming. And right now, we&#x27;re the only folks that have it and will be for the next three, four years. So if we can&#x27;t compete with Taligent, it&#x27;s probably because we&#x27;ve shot ourselves in the foot. You couldn&#x27;t ask for something better. And I&#x27;ll be on the Apple saying, these guys are right on track, and come back in five years and we&#x27;ll have it too. It&#x27;s great. And so the ball&#x27;s in our court. Yeah. Yes, back. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-9" aria-labelledby="heading-9">
+<header class="chapter-heading">
+<span class="chapter-number">第 09 章</span>
+<h2 id="heading-9">最容易维护的代码，是没写的代码</h2>
+<p class="chapter-summary">一位听众问 NeXTSTEP 会不会成为小众平台。乔布斯从对象复用讲到开发速度、硬件移植和市场过渡。</p>
+</header>
+<div class="turn" id="turn-46" data-speaker="audience" data-paragraph="5">
+<p class="speaker">现场听众</p>
+<p class="zh">你把 NeXTSTEP 说成一种环境，也说它是操作系统，对吧？我听到的主要是，它很适合开发应用。如果我不开发应用，我就会用别的操作系统。你觉得操作系统市场会分成两块吗？一块是你描述的专业市场，另一块是我们这些不开发应用的人用的通用市场？还是说，这个用于开发应用的环境，将来可以像 Windows 或 MS-DOS 那样，成为广泛使用的操作系统？</p>
+<p class="en" lang="en">You described next step as an environment and an operating system, right? And what I hear you talking about is a great way to develop an application. If I don&#x27;t develop applications, I use other operating systems. Do you see a fracture of the operating system market into a specialized niche that you&#x27;re describing, and then the general market for those of us who don&#x27;t develop apps? Or are you saying you can bridge from an environment that allows you to develop apps into an operating system that&#x27;ll be like Windows or MS-DOS on the lock machine? </p>
+</div>
+<div class="turn" id="turn-47" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们先把术语说清楚。我们把 NeXTSTEP 看成一个操作环境，它涵盖的范围比操作系统大得多。Unix 是我们用的操作系统，只占 NeXTSTEP 的 10%。在这种现代操作环境里，你用 NeXTSTEP 开发的定制应用没法在 Mac 或 Windows 上跑。它需要 NeXTSTEP 附带的整套对象才能运行。我来讲些细节。这里有多少人懂技术？不少。好极了。</p>
+<p class="en" lang="en">Well, let&#x27;s get our terminology straight. We look at next step as an operating environment, much more than an operating system. The Unix, which is our operating system, is 10% of next step. So in these modern operating environments, when you develop a custom app in next step, it doesn&#x27;t run on the Mac or on Windows. You need all the objects that come with next step to make it work. And let me go into a little detail there. How many of you are technical here? A lot. Okay, great. </p>
+</div>
+<div class="turn" id="turn-48" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们发现，在 NeXTSTEP 里写代码，一行代码并不会比在我们所知的其他操作和开发环境里写得更快。不过做同一个应用，平均只需要写我们所知的其他开发环境约 20% 的代码量。在 Sun 或别的环境里要写的代码，这里大约写五分之一就够了。写得最快、最容易维护、永远不会出故障的代码，就是你根本没有写的代码。我们的策略就是少写很多代码。</p>
+<p class="en" lang="en">Well, we&#x27;ve discovered something. You don&#x27;t write code any faster in next step than you do in any other operating and development environment that we know of. However, to do a particular app on average, you write about 20% of the code that you do in any other development environment we know of. About 20% of the code than in Sun or anything else. So the code that&#x27;s the fastest to write, the code that&#x27;s the easiest to maintain, and the code that never breaks is the code you don&#x27;t write. So that&#x27;s our strategy, write a lot less code. </p>
+</div>
+<div class="turn" id="turn-49" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们是怎么做到的？让开发者能大量使用别人已经写好的对象。NeXTSTEP 随系统附带了我们六年积累下来的对象。你也可以给自己的公司做一套对象，供各个开发团队重复使用。现在已经有独立的第三方公司专卖对象，不卖系统软件，也不卖应用。还不到十家，刚起步。我认为这以后会发展得很大。</p>
+<p class="en" lang="en">And one of the ways, the way we do this is we enable the developer to use a lot of objects that others have written. We ship six years worth of objects with next step. You can create your own objects for your own company and then reuse them around your developers. And there&#x27;s now independent third party companies not selling system software, not selling applications, but selling objects. There&#x27;s about a, not quite 10 of them. And it&#x27;s starting. And I think it&#x27;s going to be a very big thing. </p>
+</div>
+<div class="turn" id="turn-50" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">所以，要把用 NeXTSTEP 开发的应用交付给客户，就得有 NeXTSTEP，让应用能在上面运行，利用这套丰富的对象。这就是我们为什么要把 NeXTSTEP 移植到 486 上，也就是你将来会看到 NeXTSTEP 在多个硬件平台上运行的原因。</p>
+<p class="en" lang="en">So in order to deliver these apps that are created on next step, you have to have next step so they can run on top and take advantage of this rich community of objects. And that&#x27;s why we&#x27;re porting next step to the 486. That&#x27;s why you&#x27;ll see next step running on several hardware platforms. </p>
+</div>
+<div class="turn" id="turn-51" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">那市场会不会分化？会，在一定程度上。我更愿意把它理解成一个过渡。Mac 刚推出的时候，市场有没有分化？也有。后来人们要么换用 Mac，要么像 Windows 那样，把 Mac 做得好的地方吸收过去，于是它渐渐变成了一个过渡过程。这里也会发生同样的事。我们坚信，这些面向对象的环境能加快开发，也能为用户提供丰富得多的使用环境。哪怕你从没开发过应用，用一台 NeXT 也比用 Mac 或 PC 舒服得多。其他环境会吸收其中的一些突破，用 NeXTSTEP 的人也会越来越多。随着时间推移，市场会逐渐找到平衡。中间一定会有个过渡期。我们的目标就是参与这场过渡。好。</p>
+<p class="en" lang="en">And will there be a fracturing if you will? Sure. To some extent there will, and I tend to look at it as a transition. Was there a fracturing when Mac came out? Yes. And there&#x27;s been more of a transition as people either move to Mac or in the case of Windows adopt what&#x27;s good about the Mac. Same thing&#x27;s going to happen here. We believe very strongly that the benefits from these object oriented environments, not only just rapid development, but a much richer user environment. If you use a next, it&#x27;s a lot nicer than a Mac or a PC, even if you never developed an app. Other environments will absorb some of those breakthroughs and more and more people will use next step. And things will tend to balance themselves out over time. But there will be a transition. And our goal is to make sure we&#x27;re part of it. Yeah. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-10" aria-labelledby="heading-10">
+<header class="chapter-heading">
+<span class="chapter-number">第 10 章</span>
+<h2 id="heading-10">客户把开发外包怎么办</h2>
+<p class="chapter-summary">企业有没有足够的开发者，影响定制应用业务的增长。乔布斯谈内部信息部门、第三方服务商和人才流动。</p>
+</header>
+<div class="turn" id="turn-52" data-speaker="audience" data-paragraph="5">
+<p class="speaker">现场听众</p>
+<p class="zh">你刚才说，你们的竞争优势在于现在的企业需要开发业务运营应用，过去主要是做管理应用。不过有些企业可能会把开发外包。这会怎样改变你们的业务策略？</p>
+<p class="en" lang="en">Yeah. You spoke earlier that there was a competitive advantage you felt lied in the fact that these companies today were needing development on kind of the operational basis when it was supposed to manage that. And any companies though or some perhaps, outsourced their development. How does this change your business strategy? </p>
+</div>
+<div class="turn" id="turn-53" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">问得好。我们的策略是，很多事我们都做得不错，但真正帮助我们打进大中型客户的那支箭头，或者说那匹特洛伊木马，是做定制应用的能力。这样一来，能帮这些公司开发应用的人有多少，就是决定我们增长速度的因素之一。对吧？现在虽然把开发时间压缩到了从前的一小部分，外面要是没有开发者，我们还是赢不了。</p>
+<p class="en" lang="en">Good question. If our business strategy says that we do a lot of things well, but the tip of our arrow or our Trojan horse, which is getting us into these large and medium sized accounts, is our custom application development ability, then our growth is going to be paced among other things by the development community available to these companies to develop these apps. Right. Now, even though we have shrunk the development time down to a fraction of what it was still without developers out there, we&#x27;re not going to win. </p>
+</div>
+<div class="turn" id="turn-54" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">好在过去四五年里，大部分公司的信息系统部门招进了很多优秀的人才。现在这些部门里有很聪明、懂计算机科学的人。我们接触的大部分行业，从医疗、金融服务，甚至到执法机构，都有自己驻场的开发人员，属于信息系统团队。如果没有，市面上也开始出现很多增值经销商和其他服务商，我们在洛杉矶和纽约就跟他们合作。我刚去过纽约，那里大概有十家独立的第三方公司，在帮华尔街的一些机构做开发。所以我认为这不会成为障碍。</p>
+<p class="en" lang="en">Fortunately, most companies have really increased the staffs of good people in their I.S. departments dramatically in the last several years, last four or five years. There&#x27;s now really bright people who know something about computer science in I.S. departments. And most of the industries we talk to, whether they&#x27;re healthcare, financial services, even law enforcement, places like that have on-site developers in their I.S. teams. If not, they&#x27;re starting to become a lot of vars and people out there that we&#x27;re using in LA or in New York where I just was, we probably have about 10 independent third party companies helping parts of Wall Street develop things. So, I think that&#x27;s not going to be a stumbling block. </p>
+</div>
+<div class="turn" id="turn-55" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我个人觉得，做应用开发的人其实在变少。个人电脑在 80 年代带动这个行业一下子扩张，现在行业正在整合，最后会集中到很少的几家公司手里。有不少人才因此腾出来，我觉得其中一些人已经开始转去做刚才说的这些事。到目前为止，人手不是个问题。不过你们谁有兴趣做这个，尽管给我们打电话，我们总想多认识些人。</p>
+<p class="en" lang="en">My personal opinion is the number of people in applications development is shrinking. It exploded in the 80s with PCs, but now that industry is consolidating. It&#x27;s consolidating down to very few companies, and there&#x27;s a lot of excess people out there that I think are starting to get channeled into some of these other areas. So far it hasn&#x27;t been a problem, but if you want to do that, please call us and tell us because we always need more. </p>
+</div>
+<div class="turn" id="turn-56" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">你们从这里毕业以后都打算干什么？会回原来的公司吗？多少人会回去？多少人不回去？你们想做什么？只要是聪明、技术底子好的人，我们总有工作机会。你们又在这里接受了很好的商科教育。我们很愿意跟你们聊聊。好，这位先生。</p>
+<p class="en" lang="en">What are you guys all going to do when you get out of here? Are you going to go back to your companies? How many are you going to go back? How many aren&#x27;t you going to go back? What are you going to do? Well, yeah, I think we always have jobs for really smart technical people, you know, technically based people, and you guys are getting a great business education here. Yeah, we&#x27;d love to talk to you. Yeah, yes, sir. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-11" aria-labelledby="heading-11">
+<header class="chapter-heading">
+<span class="chapter-number">第 11 章</span>
+<h2 id="heading-11">如果当初没有离开苹果</h2>
+<p class="chapter-summary">听众问苹果会不会再次做出突破性的产品。乔布斯谈到离开苹果，以及消费电子路线的取舍。</p>
+</header>
+<div class="turn" id="turn-57" data-speaker="audience" data-paragraph="5">
+<p class="speaker">现场听众</p>
+<p class="zh">我不知道这个问题会不会冒犯谁。如果你当初没有离开，苹果现在会走到哪一步？具体来说，它还能在科技行业推出同样有革命性的东西吗？</p>
+<p class="en" lang="en">I don&#x27;t know about that step in on any toes here, but I think Apple would be had you not left it. Specifically, could it have come up with something revolutionary looking at the machine? </p>
+</div>
+<div class="turn" id="turn-58" data-speaker="jobs" data-paragraph="5">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">嗯，这些问题可不简单。</p>
+<p class="en" lang="en">Well, these are deep questions. </p>
+</div>
+<div class="turn" id="turn-59" data-speaker="jobs" data-paragraph="6">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">说实话，我显然想过很多次，不想说得太多。但我觉得所有人都输了。我输了，我本想把一辈子都花在那里。苹果输了，顾客也输了。可说完这些，又怎么样呢？你还是得往前走。比这糟的事情多了，也没糟到丢掉一条胳膊的地步。人得往前走，公司也是。苹果每卖出一台 Mac，我都很高兴，真的非常高兴。我觉得 PowerBook 做得不错，我喜欢。</p>
+<p class="en" lang="en">I tell you, I&#x27;ve obviously thought about this a lot, and I don&#x27;t want to get into it too much, but I will say that I think everybody lost. I think I lost, and I wanted to spend my life there. I think Apple lost. I think customers lost. And having said all that, so what? You go on. It&#x27;s not as bad as a lot of things. It&#x27;s not as bad as losing your arm. So people go on, and companies go on, and I think Apple, I&#x27;m very happy every time Apple ships a Mac. It makes me very, very happy. I think the power books are decent products. I like them. </p>
+</div>
+<div class="turn" id="turn-60" data-speaker="jobs" data-paragraph="6">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">但苹果这几年一直过得很艰难，在“到底想成为一家什么样的公司”上反复拉扯。这并不新鲜，我们以前也这样。我觉得这种拉扯也是苹果能保持活力的原因之一。苹果内部有两派，一派想成为下一家做专业计算机的大公司，另一派想做计算机行业的索尼。我觉得这场拉扯一度快把苹果撕开了。好在想走索尼路线的人赢了，苹果大致决定做计算机界的索尼。于是 PowerBook 做得不错，但高端的 Quadra 系列现在很吃力。苹果正在放手，基本上没给桌面电脑上的高阶用户投入多少资源，最优秀的人大多去做便携机和接下来要推出的消费产品了。我觉得他们会做得很好。</p>
+<p class="en" lang="en">But Apple has been struggling the last few years. They&#x27;ve been having a real struggle with who they want to be, and this is nothing new. We always had that. That was part of what kept Apple alive, I think. And there were two camps with an Apple. Camp One wanted to be the next serious computer company, and Camp Two wanted to sort of be the Sony of computers. And that struggling, I think, was somewhat tearing Apple apart. And fortunately, the Sony guys have won. They&#x27;ve kind of decided to go be the Sony of computers. And so the power books are pretty good, but the quadras suck wind right now, the high-end stuff. And they&#x27;re abdicating, they&#x27;re basically not putting a lot of resources onto the power users on desktops. And they&#x27;ve put most of their best people now on the portables and on consumer products that they&#x27;re going to be coming out with. And I think they&#x27;ll do very well at that. </p>
+</div>
+<div class="turn" id="turn-61" data-speaker="jobs" data-paragraph="6">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">这里有个问题。年销量超过一百万件的消费品，用几只手就能数得完。我说的是消费电子产品，牙刷这种不算。假设苹果真有一两款这样的产品，比如有一款年销两百万台，苹果平均每台卖 500 美元，消费者零售价大概是 795 美元。两百万台乘以 500 美元，是十亿美元。可另外七十亿美元的收入还得从别处来。所以转型会很有意思。平均售价越低，销量就得高得多。看看消费电子行业，就会发现规模上有些难题。当然也并非做不到，我很想看看会怎么发展。</p>
+<p class="en" lang="en">Now there&#x27;s a problem in there in that if you look at the consumer products that sell over a million a year, you can count them on a few hands. It turns out there&#x27;s not, I mean, consumer electronics products, not like toothbrushes, but electronics products. And so let&#x27;s assume they have one of those, right, or two of those. Let&#x27;s say they have a product that sells two million a year at a $500 ASP to them. So it sells to the consumer at, you know, $7.95 or something like that. That&#x27;s a hundred, that&#x27;s what, a billion dollars, right? Two million a year, 500 bucks a piece. It&#x27;s a billion dollars. They still have to get the other $7 billion of revenue somewhere. So it&#x27;s going to be an interesting transition as the ASPs get lower. The volumes have to get much, much higher and you run into some scale issues when you look out at the consumer electronics industry. Not that it&#x27;s not possible. And I think it&#x27;s going to be really interesting to watch. </p>
+</div>
+<div class="turn" id="turn-62" data-speaker="jobs" data-paragraph="6">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">Windows 和 PC 这边也有些动静，方向没那么明确，大体上还是把现有的东西做成便携版。处在市场高端的三分之一用户，却没因此得到更强的性能。Mac 的 System 7 原本被吹成划时代的东西，结果只是一点改进。OS/2 本来要带大家进入新天地，结果彻底失败。他们还要再砸一亿美元，好让你们都知道有这回事。市面上有三分之一的桌面用户，以及想部署更复杂应用的人，就像在沙漠里等水喝。我认为给他们提供解决方案，有很大的机会。</p>
+<p class="en" lang="en">And we also see a lot of, that&#x27;s not quite that clarity of movement, but some movement in the windows and PC world, again, towards taking what they have now and making it portable. But not giving the top third of the market more power. You know, system seven on the Mac was supposed to be the second coming and it wasn&#x27;t. It turned out to be, you know, an incremental improvement. OS two was supposed to take us into new dimensions and it turned out to be a complete failure. And they&#x27;re going to throw another hundred million dollars after it just to make sure you all know about it. And so there&#x27;s a third of those desktops out there that the users and the people that want to deploy more sophisticated apps are, they&#x27;re in the desert wanting something to drink. And I think there&#x27;s a tremendous opportunity to give them some solutions. </p>
+</div>
+<div class="turn" id="turn-63" data-speaker="jobs" data-paragraph="6">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">这并不意味着苹果不会成功，只是说他们要走另一条路。做什么呢？谁知道当初要是没发生那些事，会怎么样。好，那边角落里的同学。</p>
+<p class="en" lang="en">Now that doesn&#x27;t mean that Apple&#x27;s not going to be successful. It just means they&#x27;re going to go off in another direction. Do what? Who knows what would have happened, you know, had all this not happened. So, yes, up in the corner. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-12" aria-labelledby="heading-12">
+<header class="chapter-heading">
+<span class="chapter-number">第 12 章</span>
+<h2 id="heading-12">NeXT 怎样搭建管理团队</h2>
+<p class="chapter-summary">乔布斯介绍新招的高管、软硬件分工，以及为什么愿意等一年半请到合适的人。</p>
+</header>
+<div class="turn" id="turn-64" data-speaker="audience" data-paragraph="6">
+<p class="speaker">现场听众</p>
+<p class="zh">你讲了不少 NeXT 的产品，能谈谈 NeXT 的管理团队吗？如果公司如你所愿，从营收 1.2 亿美元做到 10 亿美元，你觉得管理上会有什么变化？</p>
+<p class="en" lang="en">You&#x27;ve talked a lot about next products. I wonder if you&#x27;ve talked about the management at next. And if you see it changing at all, as you hope, go from a hundred and twenty million dollar company to a one billion dollar company. </p>
+</div>
+<div class="turn" id="turn-65" data-speaker="jobs" data-paragraph="6">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">当然。过去一年我们做了不少事。第一件大事是把这位请来了，迈克·斯莱德（Mike Slade），我们的市场副总裁。站起来让大家看看。我们请他还不贵。迈克在微软做了七八年。我最早认识他时，Excel 刚推出，他是产品经理，后来管了微软相当大一块市场业务。现在他负责 NeXT 的全部市场工作。他来的时候，正好赶上我们终于听进去了那些大公司对关键业务定制应用的看法。于是我们密切合作，重新制定了整个公司的市场策略。这件事他干得非常出色。</p>
+<p class="en" lang="en">Sure. Yeah, we&#x27;ve done a lot in the last year. The most significant things we did were one. We hired this guy right here, Mike Slade, is our VP of marketing. He spent, stand up. And he&#x27;s cheap too. And Mike spent seven or eight years at Microsoft and I originally met him. He was the product manager for Excel when it first came out and ended up running big pieces of marketing for Microsoft. So Mike runs all the marketing at next and Mike came in to next just about the time when we were finally hearing about what these big companies were saying about mission critical custom apps. And so we&#x27;ve worked very closely together to redefine the marketing strategy of the company and Mike has done just a superb job at that. </p>
+</div>
+<div class="turn" id="turn-66" data-speaker="jobs" data-paragraph="6">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">第二件大事是，大约三个月前，我们把硬件设计工程、制造、全球分销和硬件服务都合到一个部门，叫硬件事业部。从头到尾，硬件都由他们负责。软件事业部正在组建。大家仍在同一家公司，但现在很清楚，两门生意都得做成。顺带一提，硬件这边有一位出色的负责人，NeXT 的联合创始人里奇·佩奇（Rich Page）。他干得很好。</p>
+<p class="en" lang="en">The second big thing we did was about three months ago, a little over three months ago, we consolidated our hardware design engineering, our manufacturing, our worldwide distribution and hardware service all into one chunk called the hardware division. So from cradle to grave, they have hardware responsibility and we&#x27;re in the process of forming the software division right now. So that we&#x27;re all still under the same roof, but we have clarity about the fact that we&#x27;ve got to make two businesses successful. The third thing that we did, and we have a really great person running that, Rich Page, who&#x27;s one of the founders of Next. He&#x27;s doing a great job running that. </p>
+</div>
+<div class="turn" id="turn-67" data-speaker="jobs" data-paragraph="6">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">第三件事，我们最近请了一位新的首席财务官，马塞尔·加尼（Marcel Gani）。他原来在英特尔，干了 12 年，做过不少有意思的工作。他管过整个欧洲的财务，也负责过向董事会报告的内部审计，还管过一段时间的制造规划和排程。人很不错。他在 Cypress 待了一年半，然后来了 NeXT。他非常出色。</p>
+<p class="en" lang="en">We hired a new CFO recently, Marcel Ghani. He&#x27;s from Intel, spent 12 years at Intel doing some pretty interesting jobs. He ran all of finance for Europe. He ran all of internal audit for the board. He ran all of manufacturing, planning and scheduling for a while and things like that. He&#x27;s a pretty good guy. Went to Cypress for a year and a half and then came to Next and he&#x27;s great. </p>
+</div>
+<div class="turn" id="turn-68" data-speaker="jobs" data-paragraph="6">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">就在上个星期，我还请了一位首席运营官，彼得·范·凯伦伯格（Peter van Cuylenburg）。我第一次见他时，我们在找一位主管销售与市场的执行副总裁。他拒绝了，后来我们也决定不设这个职位。但差不多过去一年半，我一直在争取他。他非常能干，在德州仪器待了很久，主管过欧洲业务。大约三年前，他去了一家英国公司 Mercury Communications，相当于英国的 MCI。他让公司扭转了局面，做到大约 20 亿美元的规模。之后他升任母公司 Cable &amp; Wireless 一半业务的负责人，管理的业务规模约 60 亿美元。他去的时候，本来以为通信和计算会走到一起，结果没有实现。他发现自己真心热爱的还是计算机行业，而且他很擅长运营。这都是上周才定下来的事。</p>
+<p class="en" lang="en">And then recently, as a matter of fact, about last week, I hired a chief operating officer, a guy named Peter van Kylenberg. And Peter is someone I first met when we were looking for an executive vice president at the sales and marketing and he turned me down for the job. And we subsequently decided not to hire that position. And I&#x27;ve been chasing him for the last year and a half almost. He&#x27;s really good. He spent a lot of time at TI as run Europe and about three years ago went to a company called Mercury Communications in England. They&#x27;re the MCI of the UK and turned that company around to about $2 billion and then was promoted to run half of Mercury&#x27;s parent company, Cable &amp; Wireless, and was running there about $6 billion. And he went there when he thought that communications and computing were going to kind of come together but never happened. And he figured out that his real love is in the computer business. He&#x27;s very, very good operationally. So that&#x27;s just happened last week. </p>
+</div>
+<div class="turn" id="turn-69" data-speaker="jobs" data-paragraph="6">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我真正想招的好人选，似乎个个都要花上一年才能请到。以前在苹果也这样。那些最优秀的技术人才也好，其他人也好，要从惠普或别的公司把他们请过来，经常得花一年。这几位我也都花了一年多。我想纪录是迈克，你那次差不多一年半吧。</p>
+<p class="en" lang="en">It seems like all the good people I really want to hire, it seems to take me a year to hire them. And it&#x27;s always been that way, even at Apple, some of the best technical people or whoever, it always seemed to take me like a year to pry them out of HP or wherever. And it took me over a year to hire them. I think Mike has the award. You&#x27;re about a year and a half. </p>
+</div>
+<div class="turn" id="turn-70" data-speaker="jobs" data-paragraph="7">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">不过，这些等待都值得。通常我先碰到一个很出色的人，心想他真的很好，偏偏又请不动。再去找其他人，结果谁也比不上。见过那么出色的人，你总会拿后来的人跟他比较。你很清楚，一旦将就，就只能挑次一等的。我一直觉得，最好的办法是别将就，继续一点点争取。</p>
+<p class="en" lang="en">And they&#x27;re all worth it. What happens is I usually meet somebody that is really good. I think it&#x27;s very, very good and you can&#x27;t get them. And then you go try to find other people and nobody measures up. You know, when you meet somebody that good, you always compare them to this one person. You know you&#x27;re going to be settling for second best if you compromise. I&#x27;ve always found it best not to compromise and just keep chipping away. </p>
+</div>
+<div class="turn" id="turn-71" data-speaker="jobs" data-paragraph="8">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">所以我觉得我们做了不少事。这家公司现在经营得比以往任何时候都好。该犯的错误，我们确实也没少犯。</p>
+<p class="en" lang="en">So I think we&#x27;re doing quite a bit. It feels like we&#x27;re running a company a lot better now than we ever have. We&#x27;ve definitely made our share of mistakes. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-13" aria-labelledby="heading-13">
+<header class="chapter-heading">
+<span class="chapter-number">第 13 章</span>
+<h2 id="heading-13">技术窗口何时打开</h2>
+<p class="chapter-summary">从 Apple II、Macintosh 和 NeXT Cube 谈突破如何变成可销售的产品。</p>
+</header>
+<div class="turn" id="turn-72" data-speaker="jobs" data-paragraph="9">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">好，请讲。</p>
+<p class="en" lang="en">Yeah. </p>
+</div>
+<div class="turn" id="turn-73" data-speaker="audience" data-paragraph="9">
+<p class="speaker">现场听众</p>
+<p class="zh">你觉得未来五到十年会有哪些技术进展？NeXTSTEP 的架构准备怎么利用这些进展？</p>
+<p class="en" lang="en">What technological advances do you see coming over the next five to ten years and how is the next step structure taking advantage of it? </p>
+</div>
+<div class="turn" id="turn-74" data-speaker="jobs" data-paragraph="9">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我先从总体上回答，再往细处谈。</p>
+<p class="en" lang="en">I&#x27;ll give you a global answer then we can send in some details. </p>
+</div>
+<div class="turn" id="turn-75" data-speaker="jobs" data-paragraph="10">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我认为可以把它想象成一扇扇技术窗口，先打开，最终又会关上。意思是，足够多的技术汇聚到一起，往往来自相当不同的领域，让一次跨越式的进步成为可能。这不会凭空发生。你去实验室四处看看，在 MIT 的媒体实验室这类地方多待一待，就能逐渐感觉到其中一些动向。通常它们一开始还做不出来，但忽然间，你开始感觉各个环节凑到了一起，就像行星排成一线，原来做不到的事变得可行了，哪怕才刚刚可行。这样一扇窗就打开了。</p>
+<p class="en" lang="en">I believe that you can use the concept of technology windows opening. You know, and then eventually closing. And what I mean by that is enough technology, usually from fairly diverse places, comes together and makes something that&#x27;s a quantum leap forward possible. And it doesn&#x27;t come out of nowhere. If you poke around the labs and you hang around, you know, the media lab here at MIT and other places, you can kind of get a feel for some of those things. And usually they&#x27;re not quite possible, but all of a sudden you start to sense things coming together and the planets lining up to where this is now possible or barely possible. And a window opens up. </p>
+</div>
+<div class="turn" id="turn-76" data-speaker="jobs" data-paragraph="10">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">按我这些年的经验，要做出一款能利用这个技术窗口的商业产品，通常得花五年左右。有时你开始得早，窗口还没全开，根本钻不过去，就只能一次次往上推。有时就是需要投入大量工作。Apple II 花了那么久，Mac 也花了那么久，中间还做了一台 Lisa，花了一亿美元。把窗口推开，既耗时间，也很花钱。</p>
+<p class="en" lang="en">And it usually takes around, my experience anyway, in my life, it takes around five years to create a commercial product that takes advantage of that technical window opening up. Sometimes you start before the window is quite open and you can&#x27;t get through it, you push it up and you push it up. Sometimes it just takes a lot of work. Took that long with the Apple II, took that long with the Mac, took a Lisa along the way, $100 million. It takes a while, it&#x27;s a lot expensive to push those windows open. </p>
+</div>
+<div class="turn" id="turn-77" data-speaker="jobs" data-paragraph="11">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们自己的第一款产品就失败了。我们推出了那台方盒子，只卖了一万台。为什么？因为条件还不完全成熟，过程中也犯了些错误，只好调整方向。Macintosh 是从 Lisa 那条路上调整出来的。Apple II 和 Apple III 是反过来的。大概要五年左右，才能把技术窗口打开带来的机会变成产品，然后似乎还得再花五年，才能真正在市场上用足这个机会。</p>
+<p class="en" lang="en">And in our case, our first product failed. We came out with this cube and we sold 10,000 of them. Why? Because we weren&#x27;t quite there yet and we made some mistakes along the way and we had to course correct. Macintosh was a course correction off the Lisa. So with Apple II and III we did it in reverse. But it takes around five years or some number of years like that to realize that window opening and then it seems to take about another five years to really exploit it in the marketplace. </p>
+</div>
+<div class="turn" id="turn-78" data-speaker="jobs" data-paragraph="11">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我说几个自己的例子。Apple II 延续了 15 年，整整 15 年。硬件在更新，但基本的东西 15 年没变。DOS 刚满 10 年。恐怕没人会反对，它轻轻松松还能再撑五年，对吧？很遗憾。</p>
+<p class="en" lang="en">And let me give you some examples from my life. Apple II lasted 15 years. 15 years. The hardware churned but basically it was the same for 15 years. DOS, DOS just passed 10 years. I don&#x27;t think anyone would disagree that it&#x27;s going to easily last another five, right? Unfortunately. </p>
+</div>
+<div class="turn" id="turn-79" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">再说 Mac。Mac 已经八年了，毫无疑问还会再用四五年。这类东西太难做。它们能存在那么久，跟方便不方便、划算不划算没有多大关系。就是因为重做一遍实在太难。</p>
+<p class="en" lang="en">And Mac, Mac is eight years old. No question it&#x27;s going to last another four or five years. These things are hard. They don&#x27;t last because it&#x27;s convenient or even because it&#x27;s economic. They last because they&#x27;re really hard. This is hard stuff to do. </p>
+</div>
+<div class="turn" id="turn-80" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们一直在努力推开那扇窗。我想到了这一代产品，那扇窗终于打开了，整整花了六年。现在我们把这套技术实现得非常漂亮，接下来还得花五年让它在市场上铺开。五年以后，我们会到达高峰。到那时，我们会坐在一起说，好，该着手做下一样东西了，该开始了。也许四年后。可眼下我们还有很多工作，得把产品推向市场，让大家知道它能做什么，还要根据市场反馈继续改进。</p>
+<p class="en" lang="en">And so when we are pushing that window open, I think with our current generation of products, we finally got the window open. After six years it&#x27;s open. We&#x27;ve got an extremely elegant implementation and we&#x27;ve got five years of work to do to exploit it in the marketplace. And we&#x27;ll peak in five years. Five years we&#x27;ll all sit around and say, okay, it&#x27;s time to get started on the next thing. It&#x27;s time to get going on the next thing. Maybe four years from now. But we&#x27;ve got a lot of work ahead of us just to move this thing out and educate the market and continue to refine it based on market feedback. </p>
+</div>
+<div class="turn" id="turn-81" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">所以，我知道的那些已经打开、或者快要打开的技术窗口，都在 NeXTSTEP 里，或者我们正在实验室里研究。依我的经验，这些技术一般不会各自出现，往往是几样一起冒出来。现在还没有放进去、但可以谈一谈的，有一些很有意思的视频技术，会整合进来，还有一些很有意思的安全技术，也在整合。不过核心技术大部分都已经在里面了。</p>
+<p class="en" lang="en">So everything I know about technology windows that are open or just about open is in next step or we&#x27;re working on it in the labs. And these things generally don&#x27;t come along independently. They kind of clumps of them come together. It&#x27;s been my experience. So the things that aren&#x27;t in there right now that I can talk about, there&#x27;s some video stuff that&#x27;s really interesting. It&#x27;s going to be integrated in. There&#x27;s some security stuff that&#x27;s really fascinating that&#x27;s integrating in. But most of the core technology is in there. </p>
+</div>
+<div class="turn" id="turn-82" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">产品越做越小，越来越便携，速度也快得多。这些事大家都知道。未来一两年我们能交到你们手上的产品，速度快得连我自己都难以相信，我做这一行可也不算短了。所以我认为窗口已经打开了。面向对象技术是我从 80 年代初图形用户界面出现以来，见到的最大的技术突破。我甚至觉得它影响更大。时间会证明这一点。好，请讲。</p>
+<p class="en" lang="en">Products are getting smaller and portable. Products are getting much, much faster. But these things are well known. The products that we can put on, that we can give to you in the next year or two are going to be running at speeds that I find hard to believe. And I&#x27;ve been doing this for a while. So I think the windows open and I think object-oriented technology is the biggest technical breakthrough I have seen since the early 80s with the graphical user interfaces. And I think it&#x27;s bigger actually. It will prove to be bigger over time. Yes? </p>
+</div>
+</section>
+<section class="chapter" id="chapter-14" aria-labelledby="heading-14">
+<header class="chapter-heading">
+<span class="chapter-number">第 14 章</span>
+<h2 id="heading-14">写应用，还是做开发工具</h2>
+<p class="chapter-summary">听众问软件公司的价值在哪里。乔布斯谈成品软件的开发和推广成本，以及供其他开发者复用的对象。</p>
+</header>
+<div class="turn" id="turn-83" data-speaker="audience" data-paragraph="12">
+<p class="speaker">现场听众</p>
+<p class="zh">我有个问题。如果价值在企业运营应用这类东西上，而 NeXTSTEP 是帮助人们构建这些应用的工具，那么一家软件公司要怎么选，才能获得最多的价值？是自己开发 Word 或 Excel 那样的应用，还是做工具给这些应用的开发者用，由他们拿到更多的价值？你会把界线画在哪里？</p>
+<p class="en" lang="en">That&#x27;s a question. It&#x27;s for you as a diagram of things like operational applications. And next step is a tool to help you build those. Where do you draw the line in capturing the most value between actually developing applications, something like Word or Excel, and becoming a tool builder to support those people who may capture a little bit more of the value? Where do you want to draw the line there? </p>
+</div>
+<div class="turn" id="turn-84" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">你是说，假设你经营一家软件公司？微软已经让这个选择变得很容易了。</p>
+<p class="en" lang="en">If you&#x27;re a software company? Well, Microsoft&#x27;s made it easy. </p>
+</div>
+<div class="turn" id="turn-85" data-speaker="uncertain" data-paragraph="12">
+<p class="speaker">发言人待核</p>
+<p class="zh">请重复一下问题。</p>
+<p class="en" lang="en">Repeat the question. </p>
+</div>
+<div class="turn" id="turn-86" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">问题是，如果你开了一家软件公司，该开发应用，还是开发对象和工具？你看，有微软、Lotus 和 WordPerfect 这些公司，软件行业已经把这个选择变得很简单了。除非你手头有两三千万美元正愁没处花，能一口气招几百个人，把一款成熟的盒装软件在 Mac 或 Windows 上做出来，否则你根本没有多少选择。进这个市场没什么机会。哪怕你今天手上有最好的电子表格软件，很可能光推广就要花 5,000 万美元，才卖得到盈亏平衡。现在推广产品，就是这么贵。</p>
+<p class="en" lang="en">The question is, if you&#x27;re a software company, should you develop apps or should you develop objects and tools? And see, the software industry with Microsoft and Lotus and Word Perfects made it real easy. Unless you&#x27;ve got 20 or 30 million dollars burning a hole in your pocket, so you can go out and hire a few hundred people to develop what it takes to develop one of these polished, shrink-wrapped apps on Mac or on Windows, then you don&#x27;t have much of a choice. There&#x27;s not a real opportunity there to... Assuming you had the best spreadsheet today, you could easily spend 50 million dollars marketing it before you&#x27;d be breaking even, selling it. Because of just how expensive it is to market a product today. </p>
+</div>
+<div class="turn" id="turn-87" data-speaker="audience" data-paragraph="12">
+<p class="speaker">现场听众</p>
+<p class="zh">可这是按现有的电子表格软件来算的。</p>
+<p class="en" lang="en">But that&#x27;s only for existing spreadsheets. </p>
+</div>
+<div class="turn" id="turn-88" data-speaker="uncertain" data-paragraph="12">
+<p class="speaker">发言人待核</p>
+<p class="zh">对。</p>
+<p class="en" lang="en">Right. </p>
+</div>
+<div class="turn" id="turn-89" data-speaker="audience" data-paragraph="12">
+<p class="speaker">现场听众</p>
+<p class="zh">如果你要开发下一代产品，是一种不同类型的东西呢？</p>
+<p class="en" lang="en">If you&#x27;re going to develop a next-level generation of a different type of product. </p>
+</div>
+<div class="turn" id="turn-90" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">好，就假设你的电子表格确实有突破。放在主流平台上，你仍然要花 5,000 万美元，才能让它从一堆同类产品里冒出头，让市场看见它。所以我认识的那些最聪明的人，现在都在写对象。他们写的是能让其他开发者拿去搭建应用的一块块组件。他们在往别人还没去的地方走。我觉得这会是下一波新趋势。请讲。</p>
+<p class="en" lang="en">Well, assume that you have a breakthrough spreadsheet. Again, on mainstream platforms, it&#x27;ll take you 50 million dollars to just rise above the noise level and market it. So, what the brightest people I know of today are doing is they&#x27;re writing objects. They&#x27;re writing hunks of things that other developers are going to use to build apps. And they&#x27;re going where everybody isn&#x27;t. And that&#x27;s, I think, going to be the next new thing. Yeah. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-15" aria-labelledby="heading-15">
+<header class="chapter-heading">
+<span class="chapter-number">第 15 章</span>
+<h2 id="heading-15">NeXT 为什么进大学</h2>
+<p class="chapter-summary">乔布斯解释高校带来的产品反馈和人才，并借 MIT 的 Athena 项目讨论研究成果走向市场的难点。</p>
+</header>
+<div class="turn" id="turn-91" data-speaker="audience" data-paragraph="12">
+<p class="speaker">现场听众</p>
+<p class="zh">你提到，Mac 面临的一个问题，可能是外面缺少愿意推荐它的开发者和顾问。照这个思路，NeXT 打算怎样向学术机构推广自己？</p>
+<p class="en" lang="en">You mentioned that a possible problem for Mac is the lack of developers who sold themselves out there to recommend it. Based on that view, what&#x27;s the next view of how to market itself to academic institutions? </p>
+</div>
+<div class="turn" id="turn-92" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我理解你问的是，我们向高等院校推广产品的理念是什么？我们一开始只卖给高校，这可以说是个错误。不过我们在高校做得很好，心里也很看重这个市场。我们在苹果的时候，也在那里卖过很多 Macintosh。</p>
+<p class="en" lang="en">I think your question is, what is our philosophy on marketing our products to higher education? Well, we started off selling only to higher education, which arguably was a mistake. But we&#x27;ve done really well there and our hearts are there. And we sold a lot of Macintoshes there too when we were at Apple. </p>
+</div>
+<div class="turn" id="turn-93" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我觉得这事不用多想。你把产品拿出来，尽可能给高校打折，卖给他们。高校能给你很好的反馈，告诉你产品怎么改会更好，哪里有毛病。高校也能培养聪明的人，毕业以后，你或你的客户都可以聘用他们。所以我们就是这么做的。</p>
+<p class="en" lang="en">And I think it&#x27;s a no-brainer. I think you take your products, you discount them as heavily as you can, you sell them into higher education. Higher education is a wonderful place to give you great feedback about how to make your products better and what&#x27;s wrong with them. And it&#x27;s a great place to educate bright people that you can hire and that your customers can hire when they graduate. So we do exactly that. </p>
+</div>
+<div class="turn" id="turn-94" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我想，美国大概有 350 所大学在卖我们的产品。放眼全美各校，我们的工作站销量明显排第一。在 MIT、斯坦福这样的学校，把各种电脑放在一起比，我们排第二，仅次于 Macintosh。通过 MIT 校方的销售渠道，我们卖出的电脑比 PC 还多。所以这方面我们能做的都做了，我觉得挺有效。你怎么看？</p>
+<p class="en" lang="en">We have, I think we&#x27;re sold on about 350 campuses in the United States. We are clearly the number one selling workstation across the U.S. And we&#x27;re the number two selling computer of any type at campuses like here, MIT or Stanford, right behind the Macintosh. We sell more computers at MIT than PCs through the institutional resale engines. So we do as much as we can and I think it&#x27;s been pretty effective. What do you think? </p>
+</div>
+<div class="turn" id="turn-95" data-speaker="audience" data-paragraph="12">
+<p class="speaker">现场听众</p>
+<p class="zh">举个例子，Athena 项目要结束了，好像 IBM 和 DEC 的支持也要停了。我的意思是，我在问怎么建立一套常设的校园网络和支持体系……〔这个问题的末尾转录含混〕</p>
+<p class="en" lang="en">For example, the project Athena is going away. Like the support for IBM and Decker is going. I mean, I&#x27;m talking about not just selling computers, I&#x27;m talking about establishing a network of an institutionalized system of masks. </p>
+</div>
+<div class="turn" id="turn-96" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">事情是这样的，Athena 这类项目没有做成，是有原因的。作为研究项目，它们有很多好点子，但能把点子商业化、变成真正产品的人，未必就是在 MIT 这样的大学里最早提出这些点子的人。结果这些项目总是做不到完全成熟。配方差不多有了，也做出来几个样品，挺不错，可电脑行业已经发展得相当成熟。别人会把这些点子捡起来，做成真正的产品。就算研究人员放下研究，试着自己去做商业化，也往往会被别人远远甩在后面。这样的例子，我在高校里能举出一百个。</p>
+<p class="en" lang="en">Well, what&#x27;s happening is the project Athena&#x27;s didn&#x27;t succeed for a reason. They didn&#x27;t succeed because they had a lot of good ideas as a research project, but the people necessary to commercialize those things and make them into real products aren&#x27;t necessarily the same people that are going to pioneer the ideas at a university like MIT. And so those projects never quite get baked. The recipes kind of developed and you make a few samples and it&#x27;s pretty good, but the computer industry is pretty advanced. And so other people pick up those ideas and make them into real products and they kind of leave the research projects in the dust if the researchers drop research and start trying to commercialize stuff. And I can point to 100 examples of that in higher education. </p>
+</div>
+<div class="turn" id="turn-97" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">所以，Athena 项目有开头、有过程、也有收尾，可能是件好事。研究人员就不会被困在学术环境里做商业软件，这两件事不太合拍。至于我们，高校正在建很多实验室，我们几乎每次都能拿下来。我们很认真地争取实验室，因为买不起电脑的人也可以在那里使用。</p>
+<p class="en" lang="en">So it&#x27;s probably good that project Athena has a beginning, a middle and an end so that those people don&#x27;t get stuck trying to do commercial software in an academic environment. It&#x27;s kind of a mismatch. As far as we&#x27;re concerned, what we&#x27;re doing is there&#x27;s a lot of labs that are being put in in higher education and we&#x27;re winning almost every one of those. And we really go hard after the labs so that people that can&#x27;t afford the computers have public access. </p>
+</div>
+<div class="turn" id="turn-98" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">而且大多数大学现在已经有相当完善的全校网络。这早就不再是前沿技术，我们的产品直接就能接进去。我想情况已经变了。几年前这样的项目还特别重要，现在相关知识已经相当普及了。我们再回答几个问题。</p>
+<p class="en" lang="en">And most universities now have fairly elaborate campus-wide networks. It&#x27;s no longer a new cutting-edge thing and we plug right into those. So I think it&#x27;s life&#x27;s move beyond where it was a few years ago where those kind of projects were really important. And the knowledge to do that exists fairly widespread. A few more in here. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-16" aria-labelledby="heading-16">
+<header class="chapter-heading">
+<span class="chapter-number">第 16 章</span>
+<h2 id="heading-16">乔布斯在苹果学到的管理课</h2>
+<p class="chapter-summary">乔布斯谈苹果时期的管理经验，以及 NeXT 怎样培养团队、处理分歧。</p>
+</header>
+<div class="turn" id="turn-99" data-speaker="audience" data-paragraph="12">
+<p class="speaker">现场听众</p>
+<p class="zh">你个人在苹果学到、现在又用在 NeXT 的东西里，最重要的是什么？</p>
+<p class="en" lang="en">What&#x27;s the most important thing that you personally learned at Apple that you&#x27;re doing at next? </p>
+</div>
+<div class="turn" id="turn-100" data-speaker="jobs" data-paragraph="12">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">好问题。</p>
+<p class="en" lang="en">Good question. </p>
+</div>
+<div class="turn" id="turn-101" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我不确定这是我在苹果任职时学到的，不过这个教训确实来自我在苹果的经历。现在我会用更长远的眼光看待团队成员。比如，看到一件事没做好，我的第一反应不再是亲手把它修好。我会想，我们正在组建一支团队，接下来十年都要一起做出很棒的东西，眼光不能只放在明年。这时候我该做什么，才能帮那个把事情搞砸的人从中学到东西？有时候这挺煎熬的。我还是会下意识想亲手把问题解决掉，但把目光放长远，去看一个人能怎么成长，大概是我最大的变化。至于原因，我也说不准，也许只是生理上的变化。好，那位。</p>
+<p class="en" lang="en">I&#x27;m not sure I learned this when I was at Apple, but I learned it based on the data when I was at Apple. And that is, I now take a longer term view on people. In other words, when I see something not being done right, my first reaction isn&#x27;t to go fix it. It&#x27;s to say, we&#x27;re building a team here and we&#x27;re going to do great stuff for the next decade, not just the next year. And so what do I need to do to help so that the person that&#x27;s screwing up learns versus how do I fix the problem? And that&#x27;s painful sometimes. And I still have that first instinct to go fix the problem, but that&#x27;s taking a longer term view on people is probably the biggest thing that&#x27;s changed. And then I don&#x27;t know, maybe that part is biological. Yes. </p>
+</div>
+<div class="turn" id="turn-102" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们的管理风格是什么？我们怎么处理分歧？我从来不信这一套：你我在同一个管理团队，到了要作决定的时候，我作了一个你不赞同的决定，然后对你说：“来，接受这个决定。我们都是一个团队的。你不同意也得接受，让我们去把它做成。”问题在于，你花钱请这个人来做他认为对的事，却又要他去做他认为不对的事。最终分歧一定会浮出来，还是得面对冲突。所以我一直觉得，最好的办法是让大家坐在一个房间里，一直谈到能达成一致。这里的“大家”是指真正参与这项决定、接下来还得去执行的人。这是我们在 NeXT 努力采用的方式。</p>
+<p class="en" lang="en">What&#x27;s our management style? How do we resolve conflict? I&#x27;ve never believed in the theory that if we&#x27;re on the same management team and a decision has to be made, and I decide in a way that you don&#x27;t like, and I say, come on, buy into the decision. Buy into it. We&#x27;re all on the same team. You don&#x27;t agree, but buy into it. Let&#x27;s go make it happen. Because what happens is sooner or later, you&#x27;re paying somebody to do what they think is right, but then you&#x27;re trying to get them to do what they think isn&#x27;t right. And sooner or later it outs and you end up having that conflict. So I&#x27;ve always felt that the best way is to get everybody in a room and talk it through until you agree. Now that&#x27;s not everybody in the company, but that&#x27;s everybody that&#x27;s really involved in that decision that needs to execute it. And so that&#x27;s how we try to run next. </p>
+</div>
+<div class="turn" id="turn-103" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">NeXT 的最高管理层是一个团队，我们叫它决策小组，有八个人。迈克在里面，我也在，还有另外六个人。我们努力做好两件事：先分清哪些决定真的重要，哪些根本不用由我们来作。对于真正重要的决定，我们就讨论到所有人都同意。我们花钱请人来，是希望他们告诉我们该做什么。找个能把事情做完的人很容易，难的是找到能告诉你该做哪件事的人。我们要找的是这种人。我们给他们很高的薪水，指望他们告诉我们应该做什么。既然抱着这种态度，只要还有人心里没底，就不该匆忙采取行动。这个办法可行，因为任何一个团队真正需要决定的事情都没那么多。我们一年可能就二十五件特别重要的事要决定，数量不多。</p>
+<p class="en" lang="en">The way we run next is we have a team at the top. We call the policy team. There&#x27;s eight people. Mike is on it. I&#x27;m on it. We have six other people on it. And the key is we have two things we try to do. One is we try to differentiate between the really important decisions and the ones that we don&#x27;t have to make, and the really important ones we work on it till we all agree. Because we&#x27;re paying people to tell us what to do. In other words, I don&#x27;t view that we pay people to do things. That&#x27;s easy to find people to do things. What&#x27;s harder is to find people to tell you what should be done. That&#x27;s what we look for. So we pay people a lot of money and we expect them to tell us what to do. And so when that&#x27;s your attitude, you shouldn&#x27;t run off and do things if people don&#x27;t all feel good about them. And the key to making that work is to realize there&#x27;s not that many things that any one team really has to decide. We might have 25 really important things we have to decide on a year. Not a lot. </p>
+</div>
+<div class="turn" id="turn-104" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">这就是我们尝试的管理方式。有的时候行得通，有的时候还得磨合。我想不出哪一次，也许有过一两次吧，不过我不记得自己说过“我是 CEO，这事就听我的”。我倒是记得说过：“我们看法不一致，你得离开团队。”这种话我也就说过一两次，都是因为对方长期不愿意跟团队往同一个方向走。我偶尔得履行这个职责，说：“你要往那边走，我们要往这边走，这样合作不下去了。”只要大家还在一个团队，我们就把分歧谈开。好，那位？</p>
+<p class="en" lang="en">So that&#x27;s how we try to run it. Sometimes it works and sometimes we&#x27;re still working on it. I can&#x27;t think of once, maybe there&#x27;s once or twice, but I can&#x27;t even recall a time when I&#x27;ve said, damn it, I&#x27;m the CEO and we&#x27;re doing it this way. I can recall a time when I&#x27;ve said, we don&#x27;t see eye to eye and you&#x27;re off the team. I&#x27;ve had to say that once or twice over a prolonged period of time when a person has not wanted to go in the same direction we&#x27;ve wanted to go in as a team. It&#x27;s my job every once in a while to say, hey, you want to go this way? We want to go this way. It&#x27;s not working. But when people are on the team, then we work it out. Yeah? </p>
+</div>
+</section>
+<section class="chapter" id="chapter-17" aria-labelledby="heading-17">
+<header class="chapter-heading">
+<span class="chapter-number">第 17 章</span>
+<h2 id="heading-17">便携与性能怎么取舍</h2>
+<p class="chapter-summary">电池、存储、网络和屏幕的限制，决定了 NeXT 为什么优先做高性能工作站。</p>
+</header>
+<div class="turn" id="turn-105" data-speaker="audience" data-paragraph="13">
+<p class="speaker">现场听众</p>
+<p class="zh">你选择了高端产品这个方向，刚才又提到 Macintosh 正在往便携的方向走。便携性和这些目标只能二选一吗？能不能同时照顾便携性和市场需要的其他功能？</p>
+<p class="en" lang="en">You&#x27;ve chosen this direction towards the premium product versus you&#x27;ve discussed Macintosh going into portability and a lot of this portability issue. Do you think portability is exclusive? Can you do that and still do some of the market-driven things as well? </p>
+</div>
+<div class="turn" id="turn-106" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我想先回应一下你对“高端产品”的说法。我们的产品价格其实接近 Sun 的一半。我们有全行业自动化程度最高的工厂，还有一支出色的超大规模集成电路设计团队，能用少得多的零部件完成设计。你们对制造有兴趣吗？</p>
+<p class="en" lang="en">I want to come back to your premium product characterization because our products actually cost close to half of what Suns do. The reason they do is we have the most automated factory in the industry and we have a great VLSI design group which designs stuff in a lot less part. Do you guys, manufacturing, do you care about that? </p>
+</div>
+<div class="turn" id="turn-107" data-speaker="audience" data-paragraph="13">
+<p class="speaker">现场听众</p>
+<p class="zh">有。</p>
+<p class="en" lang="en">Yes. </p>
+</div>
+<div class="turn" id="turn-108" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">一会儿我们可以聊这个。现在这个行业正在分成两条路。现在你们熟悉的 Mac 和 PC，用不了多久都会像这台电脑一样。把你的 PowerBook 举起来给大家看看。它们都会做成这样的，只是更轻、更小。厂商把现成的技术从桌面电脑搬进便携设备，技术本身没什么大变化。为此会牺牲一点功能，代价也没那么大。</p>
+<p class="en" lang="en">We should talk about that in a minute. The industry is bifurcating right now. What&#x27;s happening is that the Macs and the PCs as you know them today are all going to be just like this, hold up your power book. All going to be just like this, only lighter and smaller before very long. And they&#x27;re taking the technology we have today, not particularly changing it and getting it off the desktop in portable forms. And they&#x27;re giving up a few things for that but nothing terribly profound. </p>
+</div>
+<div class="turn" id="turn-109" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">不过，市场有些部分传来的信号表明，客户想要的东西和便携性恰恰冲突。比如速度。跑得快就得耗电。按照我们的客户要求的速度，用电池供电只能跑三分半钟，根本没法用。其次，他们想要大得多的硬盘和内存，尺寸和耗电又会和便携性冲突。还有高速网络。这些设备的无线局域网速度最高也就19.2 kbps，我们的客户想要100 Mbps乃至更高。往后五年，无线局域网都做不到。</p>
+<p class="en" lang="en">However, we&#x27;re getting all sorts of signals from certain parts of the markets that they want things that are the enemy of that. Right? Well, what are they? Well, speed. Speed is the enemy of portability because speed takes power. So the kind of speed that our customers want, it would run for three and a half minutes on batteries. That&#x27;s useless. The second thing they want is they want a lot more storage on their disk drives and a lot more memory. Again, the enemy of portability for power and size reasons. Another thing they want is really high speed networking. The radio lands on these things at best are going to go in 19-2 kilobits per second. Our customers want 100 megabits per second and higher. You&#x27;re not going to do that with a radio land any time in the next five years. </p>
+</div>
+<div class="turn" id="turn-110" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">还有屏幕。我们卖出的产品现在大约有八成是彩色的，客户还要能呈现照片效果的真彩色。目前的平板显示器还没有哪一款能提供照片级的色彩。客户还要大屏幕，因为一旦你可以多任务并行，同时跑很多东西，你就需要一扇更大的窗口来看这个电子世界。如果每天用电脑两三个小时，谁也不想隔着这么小的一个口子看，总会想要更大的屏幕。以现在的技术，这些要求都和便携性冲突。我们当然也正在做更小的产品，两头兼顾确实很难。我们优先考虑性能，因为运行关键的定制应用有巨大的市场缺口。客户在做的事需要更强的计算能力，所以我们就朝这个方向做。</p>
+<p class="en" lang="en">Another thing our customers want is our mix is shifted to like 80% color and they want true color to do photographs. There is no flat panel color display today that will do photographic quality color. And they want big ones because once you have multitasking and you run a bunch of things, you&#x27;ll see a bigger window into this electronic world. When you&#x27;re using your computer for two or three hours a day, you don&#x27;t want to be looking through blinders this big. You want something bigger. So these are all the enemy of that today. And we&#x27;re working on smaller products for sure, but it&#x27;s really tough to get both. And we&#x27;re optimizing for the power because we see a giant hole there for running these mission-critical custom apps. And what people are doing needs more power. So that&#x27;s what we&#x27;re optimizing for. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-18" aria-labelledby="heading-18">
+<header class="chapter-heading">
+<span class="chapter-number">第 18 章</span>
+<h2 id="heading-18">从 Macintosh 工厂到准时制生产</h2>
+<p class="chapter-summary">乔布斯回顾苹果工厂的库存教训，并解释 NeXT 如何把制造当成竞争优势。</p>
+</header>
+<div class="turn" id="turn-111" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">来谈谈制造吧。这里有多少人有制造业背景？太好了，我喜欢制造。你们做哪一行？在什么样的公司？</p>
+<p class="en" lang="en">Let&#x27;s talk about manufacturing. How many of you have a manufacturing background? Oh, that&#x27;s great. I love manufacturing. And what kinds of things? What kinds of companies? </p>
+</div>
+<div class="turn" id="turn-112" data-speaker="audience" data-paragraph="13">
+<p class="speaker">现场听众</p>
+<p class="zh">制药。</p>
+<p class="en" lang="en">Pharmaceuticals. </p>
+</div>
+<div class="turn" id="turn-113" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">制药？有汽车行业的吗？</p>
+<p class="en" lang="en">Pharmaceuticals? Any auto people here? </p>
+</div>
+<div class="turn" id="turn-114" data-speaker="audience" data-paragraph="13">
+<p class="speaker">现场听众</p>
+<p class="zh">汽车。</p>
+<p class="en" lang="en">Auto. </p>
+</div>
+<div class="turn" id="turn-115" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">汽车？电子行业有没有？哪家？</p>
+<p class="en" lang="en">Auto? Electronics? Which </p>
+</div>
+<div class="turn" id="turn-116" data-speaker="audience" data-paragraph="13">
+<p class="speaker">现场听众</p>
+<p class="zh">德州仪器。摩托罗拉。</p>
+<p class="en" lang="en">T.I.? Motorola. </p>
+</div>
+<div class="turn" id="turn-117" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">摩托罗拉？</p>
+<p class="en" lang="en">Motorola? </p>
+</div>
+<div class="turn" id="turn-118" data-speaker="audience" data-paragraph="13">
+<p class="speaker">现场听众</p>
+<p class="zh">你们真的要把制造业务迁到海外吗？我听说……</p>
+<p class="en" lang="en">Is the tree you&#x27;re seeing a manufacturing overseas or is it just an effort from? </p>
+</div>
+<div class="turn" id="turn-119" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我也听说过这个传言。完全没这回事。我们在 NeXT 很喜欢做制造。在苹果的时候，我有幸牵头建了 Macintosh 工厂。我们自己设计、建造和经营那座工厂。那是真正的突破，在我们建起 NeXT 的这座工厂之前，它是全行业最好的。不过我们在那儿也犯过不少错。我记得有一次在工厂里走了一圈。开始建工厂以后，你总会学到一件事：仓库这个东西很糟糕，对吧？</p>
+<p class="en" lang="en">I heard that rumor too. No, it couldn&#x27;t be further from the truth. We love manufacturing it next. And when I was at Apple, I had the good fortune to lead the effort to build the Mac factory. And we designed and built and operated that factory. And it was a real breakthrough. It was the best factory in the industry till we built the one at Next. And we made a lot of mistakes, though. As an example, I remember walking through it, you know, one of the things you learn when you start building factories is that warehouses are really bad. Right? </p>
+</div>
+<div class="turn" id="turn-120" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">仓库糟糕，因为你总忍不住往里堆东西，而库存很糟糕。一批货有缺陷，有了库存，你就得过上一阵才会发现。等你把质量问题反馈给供应商，双方着手纠正时，他们已经造了一大堆。理想的做法是第一件货一进门就发现问题，让供应商暂停生产，直到问题解决。仓库还要花钱。堆在里面的东西需要资金，要么向银行借钱，要么占用本可用在更有生产力的地方的钱。所以仓库会拖累你。</p>
+<p class="en" lang="en">Warehouses are bad because you tend to put things in them. And inventory is really bad. Inventory is really bad because if it&#x27;s defective, you don&#x27;t find out about it for a while. And you don&#x27;t close the quality feedback loop with a vendor and correct the problem till they&#x27;ve made a zillion of them. What you want to do is find the problem, the first one that comes in the door, and stop them from making more until you fix the problem. So warehouses also cost money because you put all the stuff in them and the stuff you have to go bar money from the bank or use money that could be used in a more productive purpose. So warehouses are bad. </p>
+</div>
+<div class="turn" id="turn-121" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">所以你应该采用准时制生产（JIT）。想必你们已经上过这方面的课，也看过案例。我有一天在 Macintosh 工厂里走，那里最大的两套自动化设备，一套是巨大的小零件自动存取系统，就是那些料箱在里面到处跑。另一套是生产线末端那台巨大的老化测试系统。设备价值几千万美元。等我意识到的时候已经晚了，这两套设备其实都是仓库，只不过是高科技仓库。</p>
+<p class="en" lang="en">And you want to go to JIT. I&#x27;m sure you studied this all and studied examples. I was walking through the Mac factory one day and the two biggest pieces of automation we put in were a giant small part storage and retrieval system. Those were the totes that ran around. And the second one was this giant burn-in system at the end. And a few tens of millions of dollars worth of equipment. And I realized, unfortunately too late, that both of them are warehouses. They&#x27;re just high-tech warehouses. </p>
+</div>
+<div class="turn" id="turn-122" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">所以规划 NeXT 工厂时，我们决定什么样的仓库都不设。我们是真正实行准时制生产的工厂。物料一进厂就直接送到车间里要用它的地方，不经过仓库。每天都送货，有时候一天送几次。成品出货同样没有仓库。什么东西都看得见。我们能做到那么多，有一个原因。我给你们举个例子。</p>
+<p class="en" lang="en">And so when we looked at next, we said, no warehouses of any kind. We have a true JIT factory. Stuff comes in and is delivered right to the point of use on the factory floor. There is no warehouse. Deliveries are made daily, sometimes more frequently than that. There is no outgoing warehouse. Everything is visible. And the reason that we were able to do a lot of what we&#x27;ve done is because we looked at manual... I&#x27;m giving you an example. </p>
+</div>
+<div class="turn" id="turn-123" data-speaker="jobs" data-paragraph="13">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">刚开始在 Macintosh 项目上学习制造时，我们聘请了当时在斯坦福商学院任教的史蒂文·惠尔赖特。我想后来他被哈佛挖走了。我第一次见他时，他在黑板上画了一张小图，很有意思。他说，从制造的角度看，可以把企业分成五个阶段，从一到五。处在第一阶段的企业觉得制造是件不得不干的苦差事，巴不得不用干，偏偏又躲不掉。最上面是第五阶段，这些企业把制造视为获得竞争优势的机会。我们可以缩短产品上市的时间，更快推出新品，还能降低成本、提高质量。总的来说，差不多可以把美国国旗插在这头、日本国旗插在那头。</p>
+<p class="en" lang="en">When we were learning about manufacturing at Mac, we hired a Stanford Business School professor at the time named Stephen Wheelwright, who Harvard since stolen away, I think. And he did a neat thing. He drew on the board a little chart. First time I met him, he said, you can view all companies from a manufacturing perspective this way. You can say there&#x27;s five stages. One, two, three, four, five. Right there, I&#x27;ll have these things. One is companies that view manufacturing as a necessary evil. They wish they didn&#x27;t have to do it, but damn it they do. And all the way up through stage five, which is companies that view manufacturing as a competitive opportunity for competitive advantage. We can get better time to market and get new products out faster. We can get lower costs. We can get higher quality. And in general, you can sort of put the American flag here and put the Japanese flag here. </p>
+</div>
+<div class="turn" id="turn-124" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">不过这正在改变。为什么在变？因为像你们这样的人正在进入制造业。企业开始意识到，我们曾经擅长制造，后来却把这一点当成了理所当然。现在他们开始肯出高薪、请好人才了。我们想成为第五阶段的企业，也在为此努力。</p>
+<p class="en" lang="en">And that&#x27;s changing, however. That&#x27;s changing. And it&#x27;s changing because people like you are going into manufacturing. Companies are starting to realize that we were great at this one time, and then we took it for granted. And people are starting to pay good salaries now and get good people. And so we want to be one of these, and we try very hard. </p>
+</div>
+<div class="turn" id="turn-125" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">顺便回到软件上。我也经常用这五个阶段来观察电脑公司怎么看待软件。在我看来，多数电脑公司都在第一阶段，它们恨不得软件从来没被发明过。康柏我会放在这一类，IBM 大概是第二阶段，Sun 可能在中间，大概在这儿。我觉得第五阶段只有三家公司，NeXT、苹果和微软。我们做什么都先从软件出发，再倒推回来。</p>
+<p class="en" lang="en">By the way, just going back to software for a minute, I often apply the scale to computer companies and how they look at software. See, I think most computer companies are stage one. They wish software had never been invented. I put compact in that category, and IBM&#x27;s maybe stage two and things like that. And I think there&#x27;s only, you know, suns maybe sort of in the middle, maybe here. I think there&#x27;s only three companies here, and that&#x27;s us, Apple, and Microsoft in stage five. We start everything with the software and work back. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-19" aria-labelledby="heading-19">
+<header class="chapter-heading">
+<span class="chapter-number">第 19 章</span>
+<h2 id="heading-19">用软件造工厂</h2>
+<p class="chapter-summary">从购买成套机器人到自己设计和组装，NeXT 用面向对象的软件管理制造和质量。</p>
+</header>
+<div class="turn" id="turn-126" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">再回到制造。我们开始把工厂当成一个软件问题。工厂最早招的一批人是软件工程师。我们费了不少劲才说服他们从研发部门调来工厂做软件，得给奖金、好言相劝，还答应如果他们实在不喜欢，可以回去。到了那边，我们就说，这其实是个软件问题，只是有一些有意思的输入输出设备，名字叫机器人。就是这么回事。于是我们先做软件。</p>
+<p class="en" lang="en">But anyway, going back to manufacturing, we started looking at the factory as a software problem. And the first people we hired in the factory were some software engineers. We convinced them to move from R&amp;D into software, which was not easy. We had to give them bonuses. We had to cajole them. We had to promise them they could come back if they hated it. And they went over there and we said, this is really just a software problem with interesting I.O. devices called robots. That&#x27;s all it is. And so we started building the software first. </p>
+</div>
+<div class="turn" id="turn-127" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">第一批机器人，我们自己定规格，买的是到手就能用的整套设备，机械臂、电子器件和控制软件都包含在内。软件的规格是我们定的，具体实现是别人做的。勉强能用，现在还有几台在用，不过效果不算好。我们是做软件的人，用起来不太满意，设计也谈不上漂亮。很多想让机器人做的事都做不了，质量信息系统也接不进去，别的需求也实现不了。</p>
+<p class="en" lang="en">And our first robots that we got, we specced them out and we bought them completely turnkey with the robot arms on them and all the electronics and the software to control them. And we specced it out, but we didn&#x27;t write it. And they worked okay. Some of them are still in use, but they weren&#x27;t great. And being software folks, we weren&#x27;t real happy. They weren&#x27;t elegant. We couldn&#x27;t do what we wanted with the robots. We couldn&#x27;t tie in a quality information system to them and all this other stuff we wanted. </p>
+</div>
+<div class="turn" id="turn-128" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">所以到了第二代，还是由我们定硬件规格，请别人造硬件，不过所有软件都在自己的电脑上自己写。我们用面向对象的方法，写机器人对象、质量管理对象，各种对象都有，用来控制这座工厂。后来发现我们的电脑非常适合干这个。现在整个工厂都用这套面向对象的制造和质量系统来运行。今年部署的最新一代机器人，硬件也成了我们自己做。</p>
+<p class="en" lang="en">So the second generation, we specced out the hardware and had somebody build the hardware for us, but we wrote all the software on our own computers. We&#x27;re object oriented, so we started writing robot objects, quality objects, all sorts of objects to control this factory. And we found out our computer was great for it. And so our whole factory now runs on this object oriented factory and quality system. The last generation of our latest generation of robots, which we&#x27;ve deployed this year, we actually built the hardware. </p>
+</div>
+<div class="turn" id="turn-129" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我去过日本很多次，可能有三四十次。我很喜欢参观那里的工厂。它们总让我吃惊，因为它们什么都能自己做，什么都敢做。需要机器人，就先看看买不买得到，买不到就自己设计、自己造。你可能会觉得成本很高，我们发现还挺便宜，甚至比买成品更便宜。所以现在我们自己设计机器人、自己定规格。铣削之类的金属加工交给别人，回来由我们组装，软件从头到尾都由我们完成。</p>
+<p class="en" lang="en">I&#x27;ve been to Japan maybe a lot of times, maybe 30, 40 times. And I loved tour factories over there. And they always amazed me because they built everything themselves. They weren&#x27;t afraid of anything. They needed a robot. They tried to buy one, but if they couldn&#x27;t, they&#x27;d actually engineer it and build it. And you&#x27;d think this was really expensive. But we found out it&#x27;s pretty cheap. It&#x27;s actually cheaper than buying them. And so we&#x27;ve actually now designed our and specced out our own robots. We don&#x27;t mill the metal or anything. We get that all made. We put them all together and we do the software top to bottom. </p>
+</div>
+<div class="turn" id="turn-130" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们的工厂现在有一批非常先进的机器人。电脑的关键部件从开始到做完，全程无需人手接触。所以我们有相当大的把握，认为自己的生产成本很低。工厂就在加州弗里蒙特，在我们眼皮底下。生产出来的电脑还出口到日本和许多其他地方。佳能是我们在日本的合作伙伴，质量审核做得非常仔细。现在我们的货到了佳能，可以直接入库。他们说我们是质量很高的供应商。所以……</p>
+<p class="en" lang="en">And we have now some extraordinarily advanced robots in the factory. And our computers are built, start to finish on the key components completely untouched by human hands. So we&#x27;re pretty convinced we&#x27;re the low cost producer. We do it in Fremont, California, right under our nose. And we export them to Japan and all sorts of other places. And Canon is our partner in Japan. And they do very, very thorough quality audits. And we&#x27;re now at the point where we&#x27;re directly shipped to stock with them. And they say we&#x27;re a very high quality supplier. So... </p>
+</div>
+</section>
+<section class="chapter" id="chapter-20" aria-labelledby="heading-20">
+<header class="chapter-heading">
+<span class="chapter-number">第 20 章</span>
+<h2 id="heading-20">让研发和制造从第一天就合作</h2>
+<p class="chapter-summary">生产线能在量产板之间插做一块样板，同一套设备与数据让研发和制造并行。</p>
+</header>
+<div class="turn" id="turn-131" data-speaker="audience" data-paragraph="14">
+<p class="speaker">现场听众</p>
+<p class="zh">你们的生产线怎么和研发团队衔接？我听说他们能在自己的电脑上直接调整生产线，对吗？</p>
+<p class="en" lang="en">How do your lines tie in with your recent development teams? That&#x27;s one of the things I heard that they could actually change the line from their own computers on the tie-in. </p>
+</div>
+<div class="turn" id="turn-132" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们可不会给所有人这个权限。不过没错，有这个能力。我们是这样做的。比如，要做工程样机的时候，通常会发生什么呢？制造最能带来的竞争优势之一，就是缩短产品上市时间。通常的做法是先设计产品，做完了就像隔着墙把设计扔给制造部门，然后再设计生产流程。前头没做对的地方要找出来，要修、要改，随后才能把生产流程做完。你希望这两件事并行，早点出货，那时竞争对手还在做下一步。很多时候我们做到了。</p>
+<p class="en" lang="en">Yeah, well, we don&#x27;t give permission to do that. But yes, they can. Here&#x27;s how it works. One of the things we do is we actually, when we want to build an engineering prototype, see, what happens in most... One of the key things that manufacturing can contribute to competitive advantage is time to market. Why is that? Because the way most things work is you design your product here. And after you&#x27;re done, you throw it over the wall and you design your manufacturing process here, right? Sorting out a bunch of things that maybe weren&#x27;t done right here, fixing them, changing them, and then completing the process design. What you want to do is do this and ship it right here while your competitors are still here. And that&#x27;s what we&#x27;ve been able to do in many cases. </p>
+</div>
+<div class="turn" id="turn-133" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们从工程部门的计算机辅助设计系统（CAD）里提取数据，从局域网经 T1 专线传到只有十五分钟路程的工厂。我们用自己的电脑生成所有机器人的贴装程序，把路径优化好，再生成全部机器视觉程序，并与信息系统里的物料清单进行核对。接下来把程序传给机器人，生产线就能在两块量产 CPU 电路板之间插做一块样板，批量就是一块。用的是全套自动化技术，整块板都采用表面贴装。</p>
+<p class="en" lang="en">What we do is we suck data out of our CAD systems and engineering. We zing them around over the local networks over a T1 to free the factories about 15 minutes away. And in our own computers, we compute all of the robot placement programs, fully optimized path. We compute all the vision system programs. We check it against the bill of materials in the IS system. And we download it to the robots and we&#x27;re ready to build a board, lot size of one in between two production CPU boards on the line. Full surface mount with all of our automation technology. </p>
+</div>
+<div class="turn" id="turn-134" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">制造部门为研发部门做这件事做得很好，所以两年来，研发部门就没自己做过样机。无论是绕线工艺做的，还是别的类型，都在工厂里做。这意味着制造部门从第一天就会参与。工程师会给制造部门打电话说：“我们想做一台样机，里头要用几种特殊零件。你们看看这个，告诉我们有什么想法。我们想明天做，你们看看能不能安排。”制造从一开始就参与，研发和制造也就能并行。</p>
+<p class="en" lang="en">Now, the key is that manufacturing did that so well for engineering that we haven&#x27;t built a prototype in engineering for two years. We haven&#x27;t built a wire wrap or any other kind of prototype in engineering for two years. Everything has been built in the factory. Now, what does that mean? What that means is manufacturing gets involved from day one, right? Because the engineering guys call it manufacturing, you go, hey, we want to build a prototype. We&#x27;re going to need these special parts in the thing. Take a look at this. Tell us what you think. We&#x27;d like to do it tomorrow. Let us know if that&#x27;s okay, blah, blah, blah. They get involved from day one. And what it also means, so we get this parallelism. </p>
+</div>
+<div class="turn" id="turn-135" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">再说，做样机时用的工艺，经常和量产用的工艺不完全一样。一旦换工艺开始量产，做样机时积累的经验就全丢了，又得从头积累。我们的工艺从头到尾一样，所以经验都能用上，时间也没浪费。这使我们的研发和制造团队形成了我见过的最健康的合作关系之一。他们用同样的数据库、同样的流程。流程管理也很严格，要改流程的时候，大家一起看方案、一起认可才改。做起来其实没那么难。</p>
+<p class="en" lang="en">Secondly, a lot of times when you build prototypes, it&#x27;s not quite the same technology as you&#x27;re going to use in production. And so all the accumulated knowledge you get from building your prototypes, you throw away when you change technology to go into production and you start over in that accumulation process. Because we don&#x27;t change technology, we don&#x27;t throw anything away, we don&#x27;t waste time. And it&#x27;s led to one of the healthiest relationships between an engineering and manufacturing group I&#x27;ve ever seen in my life. They&#x27;re all working off the same databases. They&#x27;re all working on the same processes. They&#x27;re all working in a very disciplined process environment to where when any processes are changed, they all get together and review the proposals and all buy into it. And it&#x27;s not that hard. </p>
+</div>
+<div class="turn" id="turn-136" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">最重要的是，我们招聘时找的是一批工程师。我们让他们相信，我们会把制造当成和研发同等重要的工作，薪水也一样。其实一开始我们还多给了一点，现在的薪酬标准和研发完全相同。制造可以转研发，研发也可以转制造。制造部门的人和研发人员是平等的，办公室一样，测试设备一样，桌上的电脑也一样。我们花了一段时间才让他们相信我们是认真的。最初那几年，制造部门的博士比设计工程部门还多，直到后者挖走了几个。这对我们真的很有回报，我觉得这是我们取得竞争优势的一个机会。</p>
+<p class="en" lang="en">The key to it all though was we didn&#x27;t go out and hire a bunch of manufacturing people. We went out and hired engineers and we convinced them that we were going to be different. We were going to pay them exactly the same as a matter of fact, we paid them a little more at the beginning. But we pay them exactly the same as R&amp;D. No different. There&#x27;s migration both directions, not just from manufacturing into R&amp;D, but both directions. And they&#x27;re not second class citizens. They have the same offices, they have the same test equipment, they have the same computers on their desks. And it took us a while to convince them that we were really serious. And until, for about the first few years, we had more PhDs in manufacturing than we did design engineering, until design engineering stole a few in the way. So it&#x27;s really paid off for us and I think it&#x27;s one of our real opportunities for competitive advantage. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-21" aria-labelledby="heading-21">
+<header class="chapter-heading">
+<span class="chapter-number">第 21 章</span>
+<h2 id="heading-21">没有仓库，原材料从哪来</h2>
+<p class="chapter-summary">乔布斯谈到按时交货的责任、与供应商共享的质量数据，以及 NeXT 如何和大供应商合作。</p>
+</header>
+<div class="turn" id="turn-137" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">再答一两个问题，我们就得走了，可能你们也得走。上面那位，请讲。</p>
+<p class="en" lang="en">I think one or two more and we&#x27;ve got to run and probably you do too. Yes, up there, Ty. </p>
+</div>
+<div class="turn" id="turn-138" data-speaker="audience" data-paragraph="14">
+<p class="speaker">现场听众</p>
+<p class="zh">你们真的没有仓库，完全按准时制生产，对吧？</p>
+<p class="en" lang="en">You have no warehouses, is that what you&#x27;re doing? Doing true JXVs? </p>
+</div>
+<div class="turn" id="turn-139" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">对。</p>
+<p class="en" lang="en">Yeah. </p>
+</div>
+<div class="turn" id="turn-140" data-speaker="audience" data-paragraph="14">
+<p class="speaker">现场听众</p>
+<p class="zh">那你们怎么收货？原材料是怎么送来的？</p>
+<p class="en" lang="en">Who is, how are you getting your products? Or your raw materials? </p>
+</div>
+<div class="turn" id="turn-141" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">原材料怎么送到我们这里？你是问哪家卡车运输公司送来，还是问别的？</p>
+<p class="en" lang="en">How are we getting our raw materials? You mean like what truck line brings them in or what do you mean? </p>
+</div>
+<div class="turn" id="turn-142" data-speaker="audience" data-paragraph="14">
+<p class="speaker">现场听众</p>
+<p class="zh">是空运还是陆运？我的意思是，东西怎么能那么快就到齐？</p>
+<p class="en" lang="en">It&#x27;s an air, it&#x27;s a truck. I mean how are you doing everything that&#x27;s quickly? </p>
+</div>
+<div class="turn" id="turn-143" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">这件事由供应商解决。我们和供应商约好货什么时候到车间。如果他们安排得够好，能用卡车送来，那当然好。要是不得不用空运，他们也得认了。要是他们觉得安排不来，想在我们旁边设一个仓库，那就得自己设。我们规模没那么大，不能去指挥别人。但我们的供应商范围很小，没三十亿家那么夸张，而他们也清楚跟我们合作有很大好处。</p>
+<p class="en" lang="en">The key thing is that&#x27;s not our problem. That&#x27;s our supplier&#x27;s problem. So we agree with our supplier when the stuff is going to arrive on our factory floor. And if they can, if they&#x27;re together enough to ship it by truck, that&#x27;s fine. If they have to ship it by air, that&#x27;s too bad. If they want to have a warehouse next to ours because they&#x27;re not good enough, well then they have to do that. Now we&#x27;re not giant so we can&#x27;t go command people to do things. What&#x27;s happened is we have a fairly narrow supply base. We don&#x27;t have three billion suppliers and they see tremendous advantages in working with us. </p>
+</div>
+<div class="turn" id="turn-144" data-speaker="jobs" data-paragraph="14">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我们把质量信息系统收集的结果反馈给供应商。比如，摩托罗拉是我们的一家关键供应商。我们几乎所有的关键供应商都有 NeXT 电脑。我们把自动化质量信息系统中关于他们零部件的质量统计数据发给他们，有时候每天都发一次。每天。这些数据对他们很有价值。虽然我们不是巨人歌利亚，却是个值得合作的大卫，所以他们很愿意想办法配合我们。我们尽量让该负责的人负责。问题出在我们这边，我们就承担全部责任，自己的流程由自己负责。供应商的工作，是按约定准时把零缺陷的物料交给我们。我们的想法是，钱付给他们以后不会坏，他们交给我们的零件也不该坏。</p>
+<p class="en" lang="en">We&#x27;re pushing our quality information systems back to them. As an example, Motorola is one of our key suppliers. Almost every key supplier has next computers and we send them statistical quality information sometimes daily. Daily, off our automated quality information systems on their parts. And those kinds of things are extremely valuable to them. So while we&#x27;re not Goliath, we&#x27;re a very valuable David to work with. And so they really bend over backwards to work with us. And we try to push the problems where they belong. If it&#x27;s our problems, we take full responsibility for them. We own our process. But it&#x27;s their job to get us zero defect material on time per agreements. And our philosophy is our money doesn&#x27;t break after we give it to them. So their part shouldn&#x27;t break after they give it to us. </p>
+</div>
+</section>
+<section class="chapter" id="chapter-22" aria-labelledby="heading-22">
+<header class="chapter-heading">
+<span class="chapter-number">第 22 章</span>
+<h2 id="heading-22">Mac 的未来与结束语</h2>
+<p class="chapter-summary">乔布斯判断 Mac 的部分市场还会增长，同时预期下一代需求会推动新技术出现。</p>
+</header>
+<div class="turn" id="turn-145" data-speaker="jobs" data-paragraph="15">
+<p class="speaker">史蒂夫·乔布斯</p>
+<p class="zh">我觉得 Mac 还会继续增长，这得看苹果怎么做。Mac 市场有些细分领域会继续增长，有些则不会是未来的增长重点。做某些事情，Mac 是很好的电脑。不过我觉得，再过几年，人们想做的一些事，用 Mac 做不了，用 DOS 和 Windows 也做不了。所以我认为需要有些新技术。就像 Mac 刚出来时，DOS 已经能做很多事，可有些新东西当时在 DOS 上就是做不了，要做到还得等很久。我认为 Mac 也会遇到同样的情况。好了，我们得迎着落日回加州了。谢谢大家，今天有机会和你们聊这么久。</p>
+<p class="en" lang="en">I think Macs are going to continue to grow. It depends on what Apple does. I think certain segments of the Mac market are going to continue to grow. I think certain segments of the Mac market are not going to be targeted for future growth. And I think Macs are good computers to do certain things. But to do the things that people I think are going to want to do in a few years, I don&#x27;t think you can do them on a Mac. I don&#x27;t think you can do them on DOS and Windows. And so I think there&#x27;s a need for some new technology. Just like, you know, there&#x27;s a lot of things that you could do on DOS when the Mac came out. But there were some new things you just couldn&#x27;t and it would take a long time. And I think the same way with the Mac. Hey, we have to head off into the sunset back to California, but thanks for a chance to be with you all for some time. </p>
+</div>
+</section>
+    </article>
+    <footer><a href="#top">回到开头</a><button type="button" class="download" data-download>下载中文全文</button></footer>
+  </main>
+</div>
+<script>
+const select = (selector) => document.querySelector(selector);
+const all = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+const root = document.documentElement;
+const topbar = select(".topbar");
+const toolbar = select(".toolbar");
+const search = select("#search");
+const status = select("#status");
+const empty = select(".empty");
+const resume = select(".resume");
+const menu = select(".menu");
+const sidebar = select(".sidebar");
+const progress = select(".progress span");
+const smaller = select("#smaller");
+const larger = select("#larger");
+const modes = all("[data-mode]");
+const toc = all(".sidebar nav a");
+const sections = all(".chapter").map((section) => ({
+  element: section,
+  turns: all(".turn", section).map((turn) => ({
+    element: turn,
+    copies: all(".zh, .en", turn).map((node) => ({node, original: node.textContent})),
+  })),
+}));
+const turns = sections.flatMap((section) => section.turns);
+const title = "乔布斯在 MIT 斯隆管理学院｜演讲与问答";
+const key = "jobs-mit-1992-reader-v1:";
+const media = matchMedia("(prefers-reduced-motion: reduce)");
+
+function readPreference(name) {
+  try { return localStorage.getItem(key + name); } catch { return null; }
+}
+function savePreference(name, value) {
+  try { localStorage.setItem(key + name, value); } catch { /* 本地存储可能不可用 */ }
+}
+
+let mode = readPreference("mode") === "both" ? "both" : "zh";
+let font = Number(readPreference("font")) || 20;
+font = Math.min(27, Math.max(16, font));
+let savedPosition = readPreference("position");
+if (!savedPosition || !document.getElementById(savedPosition)?.classList.contains("turn")) savedPosition = "";
+let term = "";
+let spotBeforeSearch = 0;
+let positionUnlocked = false;
+let frame = 0;
+
+function stickyHeight() {
+  return topbar.offsetHeight + toolbar.offsetHeight + 19;
+}
+function updateDimensions() {
+  root.style.setProperty("--bar", topbar.offsetHeight + "px");
+  root.style.setProperty("--tools", toolbar.offsetHeight + "px");
+}
+new ResizeObserver(updateDimensions).observe(topbar);
+new ResizeObserver(updateDimensions).observe(toolbar);
+updateDimensions();
+
+function goTo(element, animate = false) {
+  if (element) element.scrollIntoView({block: "start", behavior: animate && !media.matches ? "smooth" : "instant"});
+}
+
+function currentTurn() {
+  const threshold = stickyHeight();
+  return turns.find((turn) => !turn.element.hidden && !turn.element.closest(".chapter").hidden
+    && turn.element.getBoundingClientRect().bottom > threshold)?.element;
+}
+
+function applyFont(next, save = true) {
+  font = Math.min(27, Math.max(16, next));
+  root.style.setProperty("--font", font + "px");
+  smaller.disabled = font === 16;
+  larger.disabled = font === 27;
+  if (save) savePreference("font", String(font));
+}
+
+function applyMode(next, save = true) {
+  mode = next;
+  document.body.classList.toggle("bilingual", mode === "both");
+  modes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
+  if (!term) status.textContent = mode === "both" ? "中文译文与英文原稿" : "中文全文 · 按原稿顺序阅读";
+  if (save) savePreference("mode", mode);
+}
+
+function keepReadingSpot(change) {
+  const current = currentTurn();
+  const threshold = stickyHeight();
+  const previous = current?.getBoundingClientRect();
+  change();
+  if (previous && previous.top < threshold + 65 && scrollY > 100) {
+    const next = current.getBoundingClientRect();
+    const top = Math.max(previous.top, threshold + 24 - next.height);
+    scrollBy(0, next.top - top);
+  }
+  queueReadingUpdate();
+}
+
+function paintCopy(copy, cleaned) {
+  const {node, original} = copy;
+  node.replaceChildren();
+  if (!cleaned) {
+    node.textContent = original;
+    return;
+  }
+  const lowered = original.toLowerCase();
+  let from = 0;
+  let found = lowered.indexOf(cleaned, from);
+  while (found !== -1) {
+    node.append(document.createTextNode(original.slice(from, found)));
+    const mark = document.createElement("mark");
+    mark.textContent = original.slice(found, found + cleaned.length);
+    node.append(mark);
+    from = found + cleaned.length;
+    found = lowered.indexOf(cleaned, from);
+  }
+  node.append(document.createTextNode(original.slice(from)));
+}
+
+function changeSearch(value, restore = true) {
+  const next = value.trim().toLowerCase();
+  if (next === term) return;
+  if (next && !term) spotBeforeSearch = scrollY;
+  const wasSearching = Boolean(term);
+  term = next;
+  let count = 0;
+  for (const section of sections) {
+    let visible = 0;
+    for (const turn of section.turns) {
+      const matchEnglish = Boolean(term && turn.copies[1].original.toLowerCase().includes(term));
+      const matchChinese = Boolean(term && turn.copies[0].original.toLowerCase().includes(term));
+      turn.element.hidden = Boolean(term && !matchEnglish && !matchChinese);
+      turn.element.classList.toggle("search-english", matchEnglish);
+      if (turn.element.hidden) continue;
+      visible++;
+      turn.copies.forEach((copy) => paintCopy(copy, term));
+    }
+    section.element.hidden = visible === 0;
+    count += visible;
+  }
+  empty.hidden = !term || count > 0;
+  resume.hidden = Boolean(term || !savedPosition || positionUnlocked);
+  if (term) {
+    status.textContent = "找到 " + count + " 个相关段落";
+  } else {
+    applyMode(mode, false);
+    if (wasSearching && restore) scrollTo({top: spotBeforeSearch, behavior: "instant"});
+  }
+  queueReadingUpdate();
+}
+
+function setMenu(open, returnFocus = false) {
+  sidebar.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", String(open));
+  if (returnFocus) menu.focus();
+}
+
+function updateReading() {
+  frame = 0;
+  const max = root.scrollHeight - innerHeight;
+  progress.style.width = (max > 0 ? Math.max(0, Math.min(100, scrollY / max * 100)) : 0) + "%";
+  if (term) return;
+  const threshold = stickyHeight();
+  let active = sections[0];
+  for (const section of sections) {
+    if (section.element.getBoundingClientRect().top <= threshold + 8) active = section;
+    else break;
+  }
+  toc.forEach((link) => {
+    if (link.hash === "#" + active.element.id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+  if (!positionUnlocked || scrollY < 145) return;
+  const current = currentTurn() || turns.at(-1)?.element;
+  if (current && current.id !== savedPosition) {
+    savedPosition = current.id;
+    savePreference("position", savedPosition);
+  }
+}
+
+function queueReadingUpdate() {
+  if (!frame) frame = requestAnimationFrame(updateReading);
+}
+
+function beginReading() {
+  positionUnlocked = true;
+  resume.hidden = true;
+}
+
+function downloadChinese() {
+  const paragraphs = [title, "1992 年春 · MIT 斯隆管理学院", "中文据所提供的英文自动转录整理。", ""];
+  for (const section of sections) {
+    paragraphs.push(section.element.querySelector("h2").textContent, "");
+    for (const turn of section.turns) {
+      paragraphs.push(turn.element.querySelector(".speaker").textContent + "：" + turn.copies[0].original, "");
+    }
+  }
+  const url = URL.createObjectURL(new Blob([paragraphs.join("\n")], {type: "text/plain;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "乔布斯在 MIT·演讲与问答中文全文.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+search.addEventListener("input", () => changeSearch(search.value));
+search.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && term) {
+    event.preventDefault();
+    search.value = "";
+    changeSearch("");
+  }
+});
+modes.forEach((button) => button.addEventListener("click", () => keepReadingSpot(() => applyMode(button.dataset.mode))));
+smaller.addEventListener("click", () => keepReadingSpot(() => applyFont(font - 1)));
+larger.addEventListener("click", () => keepReadingSpot(() => applyFont(font + 1)));
+resume.addEventListener("click", () => {
+  beginReading();
+  goTo(document.getElementById(savedPosition), true);
+});
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") setMenu(false, true);
+  if (["PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home", " "].includes(event.key)
+    && !(event.target instanceof HTMLInputElement || event.target instanceof HTMLButtonElement)) beginReading();
+});
+document.addEventListener("pointerdown", (event) => {
+  if (menu.getAttribute("aria-expanded") === "true" && !sidebar.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+});
+toc.forEach((link) => link.addEventListener("click", (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  search.value = "";
+  changeSearch("", false);
+  if (menu.getAttribute("aria-expanded") === "true") setMenu(false, true);
+  beginReading();
+  history.replaceState(null, "", link.hash);
+  goTo(document.getElementById(link.hash.slice(1)), true);
+}));
+all("[data-download]").forEach((button) => button.addEventListener("click", downloadChinese));
+window.addEventListener("scroll", () => {
+  if (!term && scrollY > 220) beginReading();
+  queueReadingUpdate();
+}, {passive: true});
+window.addEventListener("resize", queueReadingUpdate);
+applyFont(font, false);
+applyMode(mode, false);
+resume.hidden = !savedPosition;
+const initialAnchor = document.getElementById(location.hash.slice(1));
+if (initialAnchor?.matches(".chapter, .turn")) goTo(initialAnchor);
+queueReadingUpdate();
+</script>
+</body>
+</html>
